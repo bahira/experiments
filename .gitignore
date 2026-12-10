@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.npz
+*.bin
+*.jsonl
+*.o
+*.exe
+*.pyd
+.ipynb_checkpoints/
