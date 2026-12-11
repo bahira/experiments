@@ -78,6 +78,9 @@
      "report": "J-batch3-bounds-shannon.md", "agent": "sentinel", "date": "2026-12-11"},
     {"id": "J-05", "title": "XENO-SHANNON-RD (RD frontier)", "domain": "compression", "status": "done",
      "metric": "0 points below Shannon, gap +0.845 bits", "detail": "Gaussian source, Lloyd-Max 1-8 bits: every empirical (rate,distortion) point respects R(D)=0.5log2(s2/D); scalar quantizer is 0.845 bits suboptimal on average.",
+     "report": "J-batch3-bounds-shannon.md", "agent": "sentinel", "date": "2026-12-11"},
+    {"id": "J-35", "title": "XENO-KNOT-B3 (Fibonacci braiding)", "domain": "ml", "status": "done",
+     "metric": "power-trace invariant 4.6e-16; T-fid 0.997@L16", "detail": "Power traces are exact conjugacy invariants (57 distinct spectra/2000 braids); T-gate fidelity rises with braid length then plateaus (random search, not the paper compiler).",
      "report": "J-batch3-bounds-shannon.md", "agent": "sentinel", "date": "2026-12-11"}
   ]
 }

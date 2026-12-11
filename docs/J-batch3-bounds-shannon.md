@@ -29,3 +29,11 @@ Gaussian source (sigma^2=1.0028), N=400000, Lloyd-Max quantizer at b bits.
   R(D)=0.5 log2(sigma^2/D). You cannot beat Shannon (verified, not assumed).
 - Mean rate gap **+0.845 bits**: scalar quantization is suboptimal vs the exact vector RD, as expected.
 - Verdict: TRUE -- empirical RD curve sits above the exact bound with a measured gap.
+
+## J-35 · XENO-KNOT-B3 -- TRUE (measurable core)
+Fibonacci anyon B3 braiding (F, R from golden ratio), 2D fusion space.
+- (a) power-trace conjugacy invariance: max|Tr(U^m)-Tr(V^m)| = **4.58e-16** (invariant under basis change).
+- (b) 2000 random length-8 braids -> **57 distinct** power-trace spectra (classifies, but coarsely for a 2D rep).
+- (c) best T-gate fidelity by braid length (random search): L4 0.9455, L12 0.9889, **L16 0.9969**, then plateau.
+  The exact 0.998986 at L=24 (paper) needs its dedicated compiler; random search only shows the trend.
+Verdict: power traces are valid conjugacy invariants and fidelity rises with braid length; exact compile not reproduced.
