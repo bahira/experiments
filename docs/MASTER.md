@@ -1,6 +1,6 @@
 # MASTER -- every experiment
 
-_40 experiments across 10 domains · 39 done · 0 running · 1 blocked · repo `bahira/experiments` · dashboard https://bahira.github.io/experiments/_
+_42 experiments across 10 domains · 41 done · 0 running · 1 blocked · repo `bahira/experiments` · dashboard https://bahira.github.io/experiments/_
 
 Every number comes from a real run. Negative results are kept. Statuses: done = measured, blocked = needs a resource.
 
@@ -111,7 +111,7 @@ _agent `sentinel` · 2026-12-11 · report `J-batch10-partial-completion.md`_
 Levina-Bickel per layer. Median ~1.7-2.3 (low intrinsic dim vs 896). Mean unreliable: repeated text -> near-duplicate points break the MLE.
 _agent `sentinel` · 2026-12-11 · report `R1-lid.md`_
 
-## ml  (15)
+## ml  (16)
 
 ### ✅ J-06 · XENO-FMM-64D (multipole kernel sum)
 **metric:** `5.6x @D=2, 1.0x @D=8/64`
@@ -168,6 +168,11 @@ _agent `sentinel` · 2026-12-11 · report `J-batch5-dp-kessler.md`_
 Three-body RK4: energy & momentum conserved to ~1e-13; nearby trajectories diverge exponentially (lambda~0.113) = chaos confirmed.
 _agent `sentinel` · 2026-12-11 · report `J-batch5-dp-kessler.md`_
 
+### ✅ J-33 · Exact Bounded-Cut Spin-Glass (24 qubits)
+**metric:** `Emin exact, 99.96% pairs pruned`
+24 qubits / D_cut=4 (paper: 40 qubits / D_cut=8): ground state -56.839049 exact with 28/65536 chunk pairs evaluated (99.96% pruned); logZ(beta=4) not pruned with simple bounds (100% opened).
+_agent `sentinel` · 2026-12-11 · report `J-batch11-retrieval-spinglass.md`_
+
 ### ✅ J-35 · XENO-KNOT-B3 (Fibonacci braiding)
 **metric:** `power-trace invariant 4.6e-16; T-fid 0.997@L16`
 Power traces are exact conjugacy invariants (57 distinct spectra/2000 braids); T-gate fidelity rises with braid length then plateaus (random search, not the paper compiler).
@@ -205,12 +210,17 @@ _agent `sentinel` · 2026-12-10 · report `P1-P4-plato-real.md`_
 Transfer is highest in the earliest layers, decays mid-depth.
 _agent `sentinel` · 2026-12-10 · report `P6-perlayer.md`_
 
-## retrieval  (2)
+## retrieval  (3)
 
 ### ✅ J-04 · DUAL_BOUNDS (AABB ∩ ball pruning)
 **metric:** `0 false negatives; ball invariant, AABB not`
 Dual lower bound valid over 400 trials (0 FN), ball bound rotation-invariant (1.8e-15) vs AABB (0.337). Tightness 0.10 = loose on isotropic data (as the paper admits).
 _agent `sentinel` · 2026-12-11 · report `J-batch3-bounds-shannon.md`_
+
+### ✅ J-09 · Exact Continuous-Query Retrieval (bitmask + Hamming bounds)
+**metric:** `argmax exact; 21.7% blocks opened (4M)`
+At N=4M (paper: 100M): exact argmax recovered, 21.7% of blocks opened clustered / 27.6% uniform, Gibbs 32% / 62%, logZ error 0. Sorting into coherent chunks is essential -- unsorted, nothing prunes.
+_agent `sentinel` · 2026-12-11 · report `J-batch11-retrieval-spinglass.md`_
 
 ### ✅ J-15 · XENO-BLIND-ISOMETRY (isometry-preserving search)
 **metric:** `argmax invariant; R recoverable cos=1.0`
