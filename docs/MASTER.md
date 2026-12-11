@@ -1,6 +1,6 @@
 # MASTER -- every experiment
 
-_37 experiments across 10 domains · 36 done · 0 running · 1 blocked · repo `bahira/experiments` · dashboard https://bahira.github.io/experiments/_
+_40 experiments across 10 domains · 39 done · 0 running · 1 blocked · repo `bahira/experiments` · dashboard https://bahira.github.io/experiments/_
 
 Every number comes from a real run. Negative results are kept. Statuses: done = measured, blocked = needs a resource.
 
@@ -58,7 +58,12 @@ _agent `sentinel` · 2026-12-10 · report `I-06-l3-vs-dram-result.md`_
 Gaussian source, Lloyd-Max 1-8 bits: every empirical (rate,distortion) point respects R(D)=0.5log2(s2/D); scalar quantizer is 0.845 bits suboptimal on average.
 _agent `sentinel` · 2026-12-11 · report `J-batch3-bounds-shannon.md`_
 
-## control  (1)
+## control  (2)
+
+### ✅ J-19 · XENO-MPPI (CartPole swing-up)
+**metric:** `steady 0.706 (K=400); K-sweep 0.99/0.71/0.997`
+MPPI swings the pole up vs random (0.017), 45 deg residual at K=400; but the K=100/400/800 steady rewards are non-monotone -- single-seed variance dominates, more rollouts do not reliably help.
+_agent `sentinel` · 2026-12-11 · report `J-batch10-partial-completion.md`_
 
 ### ✅ R-2 · MPPI control on CartPole swing-up
 **metric:** `steady reward 0.706 vs random 0.017`
@@ -77,7 +82,12 @@ _agent `sentinel` · 2026-12-11 · report `J-batch9-xpv4-heston.md`_
 Closed form validated against Black-Scholes in the xi->0 limit (diff 7e-6). Stochastic vol changes price -0.278 vs flat-vol BS.
 _agent `sentinel` · 2026-12-11 · report `R3-heston.md`_
 
-## generative  (2)
+## generative  (3)
+
+### ✅ J-12 · XENO-SCHRODINGER-FLOW (flow matching)
+**metric:** `energy dist 0.0058 vs noise 0.236 (97.5%)`
+Conditional flow matching on two-moons: energy distance 97.5% closer than untransported noise, mean/std match the target; converged by ~50 Euler steps (0.0069), plateau after. Flow-matching seed, not the full Schrodinger bridge.
+_agent `sentinel` · 2026-12-11 · report `J-batch10-partial-completion.md`_
 
 ### ✅ J-14 · Repulsive Partition-Function Ascent (void discovery)
 **metric:** `NN 1.76x, log-density -11.7`
@@ -89,7 +99,12 @@ _agent `sentinel` · 2026-12-11 · report `J-batch-blind-krr-repulsive.md`_
 Velocity field transports N(0,I) to two-moons; generated moments match target. 2D toy, 2000 steps.
 _agent `sentinel` · 2026-12-11 · report `R4-flow-matching.md`_
 
-## lid  (1)
+## lid  (2)
+
+### ✅ J-13 · XENO-RICCI-DIMENSION (LID per layer)
+**metric:** `LID 809 (L3) -> 2.46 (L24), median 5.88`
+Levina-Bickel MLE on 1921 Qwen2.5-0.5B tokens (embed dim 896): early layers are essentially full-dimensional (809 at L3), then the representation compresses with depth to ~2.5; stable across k=5/10/20.
+_agent `sentinel` · 2026-12-11 · report `J-batch10-partial-completion.md`_
 
 ### ✅ R-1 · Local intrinsic dimension of embeddings
 **metric:** `median LID ~2 (mean unstable)`
@@ -124,9 +139,9 @@ _agent `sentinel` · 2026-12-11 · report `J-batch4-tt-cp-marginal.md`_
 _agent `sentinel` · 2026-12-11 · report `J-batch2-rff-synapse.md`_
 
 ### ✅ J-18 · Zero-Epoch Local Kernel Ridge Regression
-**metric:** `KRR 0.27 vs MLP 0.009 (MLP wins)`
-Local RBF KRR beats Nadaraya-Watson (3.34x) but is ~29x worse than a well-trained MLP on a smooth 4D target -- opposite of the paper's claim. KRR advantage is task-specific.
-_agent `sentinel` · 2026-12-11 · report `J-batch-blind-krr-repulsive.md`_
+**metric:** `best KRR 0.091 (gamma=0.1) vs MLP 0.0093`
+Swept k, lambda, gamma: the calibrated gamma was the failure mode (0.091 at gamma=0.1 vs 2.27 at the median-NN gamma). Even at its best, local KRR is ~10x worse than a trained MLP on this smooth 4D target -- the zero-epoch claim is not supported.
+_agent `sentinel` · 2026-12-11 · report `J-batch10-partial-completion.md`_
 
 ### ✅ J-20 · Program-Synth (enumerate & prune)
 **metric:** `54 unique candidates, exact fit`

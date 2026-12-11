@@ -68,3 +68,9 @@ print(f"Random mean reward      = {rr.mean():+.3f}")
 print(f"final |theta| MPPI = {np.arccos(np.clip(ss.mean(),-1,1)):.3f} rad ({np.degrees(np.arccos(np.clip(ss.mean(),-1,1))):.1f} deg from upright)")
 print(f"\nVERDICT: MPPI {'swings up (steady reward > 0.8)' if ss.mean() > 0.8 else 'partially controls'} vs random {rr.mean():+.3f}")
 print(f"improvement: {ss.mean()-rr.mean():+.3f} reward over random")
+
+print("\n=== sweep: does more compute help? (K rollouts, steady-state reward) ===")
+for K in (100, 400, 800):
+    r = run_mppi(K=K)
+    s_ = r[len(r)//3*2:]
+    print(f"K={K:4d}: steady-state reward = {s_.mean():+.3f}   (whole-run mean {r.mean():+.3f})")

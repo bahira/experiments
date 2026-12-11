@@ -9,7 +9,7 @@ import torch
 from transformers import AutoModel, AutoTokenizer
 
 MODEL = "Qwen/Qwen2.5-0.5B"
-T, K = 1024, 10   # points sampled, neighbors for the MLE
+T, K = 4096, 10   # points sampled, neighbors for the MLE
 TEXT = ("Attention maps queries to keys and mixes values. Compression removes redundancy. "
         "A rotation preserves distances. Retrieval finds nearest memory. ") * 80
 

@@ -78,3 +78,20 @@ print(f"Nadaraya-Watson: Test MSE {mse(p_nw):.5f}   ({t_nw*1e3/len(Xte):.2f} ms/
 print(f"Adam ReLU MLP : Test MSE {mse(p_mlp):.5f}   ({t_mlp:.2f} s train)")
 print(f"\nKRR improvement over MLP: {mse(p_mlp)/mse(p_krr):.2f}x lower error")
 print(f"KRR improvement over NW : {mse(p_nw)/mse(p_krr):.2f}x lower error")
+
+print("\n=== sweep: can KRR beat the MLP at ANY (k, lam)? ===")
+best = (np.inf, None)
+for k in (8, 20, 64, 128):
+    row = []
+    for lam in (1e-3, 1e-2, 1e-1):
+        e = mse(local_krr(Xtr, ytr, Xte, k=k, lam=lam))
+        row.append(f"lam={lam:g}:{e:.4f}")
+        if e < best[0]:
+            best = (e, (k, lam))
+    print(f"  k={k:3d}  " + "  ".join(row))
+print(f"best KRR MSE = {best[0]:.5f} at k={best[1][0]}, lam={best[1][1]}  vs MLP {mse(p_mlp):.5f}  "
+      f"-> {'KRR wins' if best[0] < mse(p_mlp) else 'MLP still wins'}")
+
+print("\n=== control: is the loss a gamma-calibration artifact? (k=20, lam=1e-2) ===")
+for gm in (0.1, 0.3, 1.0, 3.0, 10.0, GAMMA):
+    print(f"  gamma={gm:8.3f}: KRR MSE = {mse(local_krr(Xtr, ytr, Xte, k=20, lam=1e-2, gamma=gm)):.4f}")

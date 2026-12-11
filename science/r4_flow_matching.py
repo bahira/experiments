@@ -34,15 +34,15 @@ for step in range(2000):
     if step % 500 == 0:
         print(f"step {step:4d} loss {loss.item():.4f}")
 
-# sample: integrate ODE from noise, Euler
+# sample: integrate ODE from noise, Euler, several step counts (discretization sweep)
 net.eval()
-with torch.no_grad():
-    x = torch.randn(2000, D)
-    steps = 100
-    for i in range(steps):
-        t = torch.full((x.shape[0], 1), i / steps)
-        x = x + net(torch.cat([x, t], 1)) / steps
-    gen = x.numpy()
+def sample(steps):
+    with torch.no_grad():
+        x = torch.randn(2000, D)
+        for i in range(steps):
+            t = torch.full((x.shape[0], 1), i / steps)
+            x = x + net(torch.cat([x, t], 1)) / steps
+    return x.numpy()
 tgt = target.numpy()
 
 def energy_distance(A, B):
@@ -51,6 +51,11 @@ def energy_distance(A, B):
         return np.sqrt(d).mean()
     return 2 * pd(A, B) - pd(A, A) - pd(B, B)
 
+print(f"\n{'Euler steps':>11s} {'energy dist':>11s}")
+for steps in (5, 10, 50, 100, 500):
+    gen = sample(steps)
+    print(f"{steps:11d} {energy_distance(gen, tgt):11.4f}")
+gen = sample(100)
 ed_gen = energy_distance(gen, tgt)
 noise = np.random.randn(2000, 2)
 ed_base = energy_distance(noise, tgt)
