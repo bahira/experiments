@@ -44,7 +44,7 @@
      "metric": "best L1 (0.9997)", "detail": "Transfer is highest in the earliest layers, decays mid-depth.",
      "report": "P6-perlayer.md", "agent": "sentinel", "date": "2026-12-10"},
     {"id": "P7", "title": "Plato's Key on brain MRI images", "domain": "vision", "status": "done",
-     "metric": "cosine 0.23 -> 0.62, top-8 98%", "detail": "resnet18 <-> mobilenet_v2 on real brain MRI (achuash/brain_mri_slices). Modality-agnostic.",
+     "metric": "cosine -0.01 -> 0.67, top-8 92% (2169 imgs)", "detail": "resnet18 <-> mobilenet_v2 on real brain MRI (achuash/brain_mri_slices, all 2169). Modality-agnostic. (400-img subset: 0.62, top-8 98%.)",
      "report": "P7-brain-mri.md", "agent": "sentinel", "date": "2026-12-11"},
     {"id": "R-1", "title": "Local intrinsic dimension of embeddings", "domain": "lid", "status": "done",
      "metric": "median LID ~2 (mean unstable)", "detail": "Levina-Bickel per layer. Median ~1.7-2.3 (low intrinsic dim vs 896). Mean unreliable: repeated text -> near-duplicate points break the MLE.",
