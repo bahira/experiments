@@ -49,9 +49,9 @@
     {"id": "R-1", "title": "Local intrinsic dimension of embeddings", "domain": "lid", "status": "done",
      "metric": "median LID ~2 (mean unstable)", "detail": "Levina-Bickel per layer. Median ~1.7-2.3 (low intrinsic dim vs 896). Mean unreliable: repeated text -> near-duplicate points break the MLE.",
      "report": "R1-lid.md", "agent": "sentinel", "date": "2026-12-11"},
-    {"id": "R-2", "title": "MPPI control on CartPole swing-up", "domain": "control", "status": "running",
-     "metric": "pending", "detail": "MPPI (sample K trajectories, weight by exp(-cost/lambda), receding horizon) on swing-up from hanging. Reward vs random controller.",
-     "report": "", "agent": "sentinel", "date": "2026-12-11"},
+    {"id": "R-2", "title": "MPPI control on CartPole swing-up", "domain": "control", "status": "done",
+     "metric": "steady reward 0.706 vs random 0.017", "detail": "Energy-shaped MPPI (K=400,H=100) swings the pole up to ~45deg from upright. -cos cost failed (worse than random); energy shaping is the lever. Not fully stabilized upright.",
+     "report": "R2-mppi.md", "agent": "sentinel", "date": "2026-12-11"},
     {"id": "R-3", "title": "Heston pricing vs closed form", "domain": "finance", "status": "done",
      "metric": "8.6378 vs MC 8.6698+/-0.018 (1.77 SE)", "detail": "Closed form validated against Black-Scholes in the xi->0 limit (diff 7e-6). Stochastic vol changes price -0.278 vs flat-vol BS.",
      "report": "R3-heston.md", "agent": "sentinel", "date": "2026-12-11"}
