@@ -1,0 +1,69 @@
+{
+  "generated": "2026-12-11",
+  "note": "Honest status: 'measured' = real numbers this session; 'partial' = pipeline works, spec not fully met; 'blocked' = needs a resource not available locally.",
+  "papers": [
+    {
+      "id": "P1", "short": "XENO", "title": "XENO: BF16 bucket-factored + GPR-tANS + Top7-3Bit codec",
+      "venue": "ICML 2027 / TMLR", "domains": ["compression", "systems"],
+      "status": "measured",
+      "progress": 0.8,
+      "evidence": [
+        "ratio 0.6664 on Qwen2.5-0.5B, bit-exact roundtrip (169 tensors, 987.9 MB)",
+        "beats zstd-19 (0.7714) and lzma-9 (0.7078); ~76-107x faster multi-thread",
+        "E=0 degenerate buckets: bit-exact, no crash, floor 0.5031",
+        "ZipNN ties ratio (0.6661) and is faster -> scope claim to zstd/lzma"
+      ],
+      "blocked": "none (prerequisites played)",
+      "artifacts": ["paper1-benchmark-report.md", "I-02-safetensors-result.md"]
+    },
+    {
+      "id": "P2", "short": "XPv4", "title": "XPv4: page-hierarchy dual-bound attention index",
+      "venue": "VLDB 2027 / SIGMOD", "domains": ["attention", "retrieval", "systems"],
+      "status": "partial",
+      "progress": 0.4,
+      "evidence": [
+        "real (Q,K,V) heads extracted from Qwen2.5-0.5B-Instruct (forward+weights+RoPE)",
+        "argmax on real data: 4/16 (int8 tier-0), 0/16 (int4), 16/16 (FP32 probe)",
+        "pruning itself sound: 30x speedup kept at T=8960 with exact probe"
+      ],
+      "blocked": "native D=128 long-context model for full RULER/NIAH",
+      "artifacts": ["I-09-xpv4-real-data.md", "G-2-xpv4-longer-context.md"]
+    },
+    {
+      "id": "P3", "short": "SCHROEDINGER-FLOW + LID", "title": "Schrodinger-Flow sampling & local intrinsic dimension",
+      "venue": "NeurIPS 2027", "domains": ["generative", "geometry", "lid"],
+      "status": "partial",
+      "progress": 0.35,
+      "evidence": [
+        "LID of Qwen embeddings: median ~2 per layer (low intrinsic dimension), stable in k",
+        "flow matching 2D: velocity field transports noise -> two-moons (see R4-flow-matching.md)"
+      ],
+      "blocked": "real VAE/DINOv2 latents + k-NN baselines for the full paper",
+      "artifacts": ["R1-lid.md", "R4-flow-matching.md"]
+    },
+    {
+      "id": "P4", "short": "XENO-MPPI", "title": "XENO-MPPI: compressed-model predictive control",
+      "venue": "CoRL / L4DC", "domains": ["control", "planning"],
+      "status": "partial",
+      "progress": 0.3,
+      "evidence": [
+        "MPPI CartPole swing-up: steady reward 0.706 vs random 0.017 (energy-shaped)",
+        "not fully stabilized upright (needs a balance controller near the top)"
+      ],
+      "blocked": "Quadrotor (6D) validation + real controller benchmark",
+      "artifacts": ["R2-mppi.md"]
+    },
+    {
+      "id": "P5", "short": "DOMAIN", "title": "Domain paper (Heston / medical imaging / DP note)",
+      "venue": "varies", "domains": ["finance", "vision", "plato"],
+      "status": "partial",
+      "progress": 0.35,
+      "evidence": [
+        "Heston: closed form 8.6378 vs Monte Carlo 8.6698+/-0.018 (1.77 SE); validated vs Black-Scholes at 7e-6",
+        "Plato's Key on brain MRI: cosine -0.01 -> 0.67, top-8 92% (2169 images)"
+      ],
+      "blocked": "choose one option and finalize",
+      "artifacts": ["R3-heston.md", "P7-brain-mri.md"]
+    }
+  ]
+}

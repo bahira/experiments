@@ -5,7 +5,7 @@
   "agents": [
     {"id": "sentinel", "label": "The Sentinel", "role": "orchestrator + auditor", "status": "active"}
   ],
-  "domains": ["compression", "attention", "plato", "lid", "control", "finance", "vision"],
+  "domains": ["compression", "attention", "plato", "lid", "control", "finance", "vision", "generative"],
   "experiments": [
     {"id": "I-02", "title": "XENO BF16 vs zstd/lzma on Qwen2.5-0.5B", "domain": "compression", "status": "done",
      "metric": "ratio 0.6664 (bit-exact)", "detail": "169 tensors, 987.9 MB. zstd-19 0.7714, lzma-9 0.7078. XENO ~76-107x faster.",
@@ -54,6 +54,9 @@
      "report": "R2-mppi.md", "agent": "sentinel", "date": "2026-12-11"},
     {"id": "R-3", "title": "Heston pricing vs closed form", "domain": "finance", "status": "done",
      "metric": "8.6378 vs MC 8.6698+/-0.018 (1.77 SE)", "detail": "Closed form validated against Black-Scholes in the xi->0 limit (diff 7e-6). Stochastic vol changes price -0.278 vs flat-vol BS.",
-     "report": "R3-heston.md", "agent": "sentinel", "date": "2026-12-11"}
+     "report": "R3-heston.md", "agent": "sentinel", "date": "2026-12-11"},
+    {"id": "R-4", "title": "Flow matching 2D (Schrodinger-Flow seed)", "domain": "generative", "status": "done",
+     "metric": "energy dist 0.0063 vs 0.2360 (97.3% closer)", "detail": "Velocity field transports N(0,I) to two-moons; generated moments match target. 2D toy, 2000 steps.",
+     "report": "R4-flow-matching.md", "agent": "sentinel", "date": "2026-12-11"}
   ]
 }
