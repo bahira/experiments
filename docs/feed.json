@@ -108,6 +108,12 @@
      "report": "J-batch6-fmm-synth.md", "agent": "sentinel", "date": "2026-12-11"},
     {"id": "J-06", "title": "XENO-FMM-64D (multipole kernel sum)", "domain": "ml", "status": "done",
      "metric": "5.6x @D=2, 1.0x @D=8/64", "detail": "Multipole speedup collapses with dimension: 5.6x fewer interactions at D=2, none at D=8 or 64 (curse of dimensionality), error ~1e-2 throughout. Honest negative for high D.",
-     "report": "J-batch6-fmm-synth.md", "agent": "sentinel", "date": "2026-12-11"}
+     "report": "J-batch6-fmm-synth.md", "agent": "sentinel", "date": "2026-12-11"},
+    {"id": "J-38", "title": "GROUNDED-SPEAR (E8, Cardano, W1)", "domain": "ml", "status": "done",
+     "metric": "E8 4-design exact; Cardano 1.5e-13; W1 exact", "detail": "sum r r^T = 60 I8 exactly over 240 roots; E8 fast decoder = brute force; Cardano 3x3 vs LAPACK 1.5e-13; Wasserstein-1 closed form = exact coupling. Pendulum: proof law stabilizes, hybrid law parks at hanging (swing-up never engages).",
+     "report": "J-batch7-spear-invariants.md", "agent": "sentinel", "date": "2026-12-11"},
+    {"id": "J-37", "title": "INVARIANTS-NUMERIQUES-VRAM", "domain": "ml", "status": "done",
+     "metric": "L_inf=0 invariants verified on CPU", "detail": "MLA absorption 9e-16, chunked CE exactly equal (4x peak logits), INT4 KV bound S/2 holds (8x bandwidth), Blelloch scan 2e-12, Min-P mask identical, RoPE 4e-16, Amdahl 1.855 = claimed 1.85. GPU speedups NOT verifiable here (no GPU).",
+     "report": "J-batch7-spear-invariants.md", "agent": "sentinel", "date": "2026-12-11"}
   ]
 }

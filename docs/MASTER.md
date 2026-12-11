@@ -1,6 +1,6 @@
 # MASTER -- every experiment
 
-_34 experiments across 10 domains · 33 done · 0 running · 1 blocked · repo `bahira/experiments` · dashboard https://bahira.github.io/experiments/_
+_36 experiments across 10 domains · 35 done · 0 running · 1 blocked · repo `bahira/experiments` · dashboard https://bahira.github.io/experiments/_
 
 Every number comes from a real run. Negative results are kept. Statuses: done = measured, blocked = needs a resource.
 
@@ -91,7 +91,7 @@ _agent `sentinel` · 2026-12-11 · report `R4-flow-matching.md`_
 Levina-Bickel per layer. Median ~1.7-2.3 (low intrinsic dim vs 896). Mean unreliable: repeated text -> near-duplicate points break the MLE.
 _agent `sentinel` · 2026-12-11 · report `R1-lid.md`_
 
-## ml  (13)
+## ml  (15)
 
 ### ✅ J-06 · XENO-FMM-64D (multipole kernel sum)
 **metric:** `5.6x @D=2, 1.0x @D=8/64`
@@ -152,6 +152,16 @@ _agent `sentinel` · 2026-12-11 · report `J-batch5-dp-kessler.md`_
 **metric:** `power-trace invariant 4.6e-16; T-fid 0.997@L16`
 Power traces are exact conjugacy invariants (57 distinct spectra/2000 braids); T-gate fidelity rises with braid length then plateaus (random search, not the paper compiler).
 _agent `sentinel` · 2026-12-11 · report `J-batch3-bounds-shannon.md`_
+
+### ✅ J-37 · INVARIANTS-NUMERIQUES-VRAM
+**metric:** `L_inf=0 invariants verified on CPU`
+MLA absorption 9e-16, chunked CE exactly equal (4x peak logits), INT4 KV bound S/2 holds (8x bandwidth), Blelloch scan 2e-12, Min-P mask identical, RoPE 4e-16, Amdahl 1.855 = claimed 1.85. GPU speedups NOT verifiable here (no GPU).
+_agent `sentinel` · 2026-12-11 · report `J-batch7-spear-invariants.md`_
+
+### ✅ J-38 · GROUNDED-SPEAR (E8, Cardano, W1)
+**metric:** `E8 4-design exact; Cardano 1.5e-13; W1 exact`
+sum r r^T = 60 I8 exactly over 240 roots; E8 fast decoder = brute force; Cardano 3x3 vs LAPACK 1.5e-13; Wasserstein-1 closed form = exact coupling. Pendulum: proof law stabilizes, hybrid law parks at hanging (swing-up never engages).
+_agent `sentinel` · 2026-12-11 · report `J-batch7-spear-invariants.md`_
 
 ### ✅ J-39 · SYNAPSE-LORA (exact O2 mean vs SGD)
 **metric:** `O2 NOT reproduced (2.97-3.59 vs SGD 1.59-2.19)`
