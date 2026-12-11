@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "experiments feed",
+  "type": "object",
+  "required": ["repo", "updated", "experiments"],
+  "properties": {
+    "schema": {"type": "string"},
+    "repo": {"type": "string"},
+    "updated": {"type": "string", "format": "date-time"},
+    "agents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label"],
+        "properties": {
+          "id": {"type": "string"},
+          "label": {"type": "string"},
+          "role": {"type": "string"},
+          "status": {"enum": ["active", "idle", "offline"]}
+        }
+      }
+    },
+    "domains": {"type": "array", "items": {"type": "string"}},
+    "experiments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "domain", "status"],
+        "properties": {
+          "id": {"type": "string"},
+          "title": {"type": "string"},
+          "domain": {"type": "string"},
+          "status": {"enum": ["running", "done", "blocked", "queued"]},
+          "metric": {"type": "string"},
+          "detail": {"type": "string"},
+          "report": {"type": "string"},
+          "agent": {"type": "string"},
+          "date": {"type": "string"}
+        }
+      }
+    }
+  }
+}
