@@ -2,45 +2,45 @@
 <defs><linearGradient id="grad" x1="0" x2="1"><stop offset="0" stop-color="#6ee7ff"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
 <rect width="820" height="420" fill="#0d0f16"/>
 <text x="30" y="40" fill="#e6e9f2" font-size="20" font-weight="700">experiments · measured corpus</text>
-<text x="30" y="62" fill="#8b91a7" font-family="monospace" font-size="12">31 experiments · 10 domains · bahira/experiments</text>
+<text x="30" y="62" fill="#8b91a7" font-family="monospace" font-size="12">34 experiments · 10 domains · bahira/experiments</text>
 <text x="140" y="82" text-anchor="end" fill="#8b91a7" font-family="monospace" font-size="11">DOMAIN</text>
 <text x="140" y="104" text-anchor="end" fill="#e6e9f2" font-family="monospace" font-size="12">ml</text>
 <rect x="150" y="93" width="420" height="16" rx="4" fill="url(#grad)"/>
-<text x="578" y="105" fill="#8b91a7" font-family="monospace" font-size="11">10</text>
+<text x="578" y="105" fill="#8b91a7" font-family="monospace" font-size="11">13</text>
 <text x="140" y="130" text-anchor="end" fill="#e6e9f2" font-family="monospace" font-size="12">compression</text>
-<rect x="150" y="119" width="294" height="16" rx="4" fill="url(#grad)"/>
-<text x="452" y="131" fill="#8b91a7" font-family="monospace" font-size="11">7</text>
+<rect x="150" y="119" width="226" height="16" rx="4" fill="url(#grad)"/>
+<text x="384" y="131" fill="#8b91a7" font-family="monospace" font-size="11">7</text>
 <text x="140" y="156" text-anchor="end" fill="#e6e9f2" font-family="monospace" font-size="12">attention</text>
-<rect x="150" y="145" width="126" height="16" rx="4" fill="url(#grad)"/>
-<text x="284" y="157" fill="#8b91a7" font-family="monospace" font-size="11">3</text>
+<rect x="150" y="145" width="96" height="16" rx="4" fill="url(#grad)"/>
+<text x="254" y="157" fill="#8b91a7" font-family="monospace" font-size="11">3</text>
 <text x="140" y="182" text-anchor="end" fill="#e6e9f2" font-family="monospace" font-size="12">plato</text>
-<rect x="150" y="171" width="126" height="16" rx="4" fill="url(#grad)"/>
-<text x="284" y="183" fill="#8b91a7" font-family="monospace" font-size="11">3</text>
+<rect x="150" y="171" width="96" height="16" rx="4" fill="url(#grad)"/>
+<text x="254" y="183" fill="#8b91a7" font-family="monospace" font-size="11">3</text>
 <text x="140" y="208" text-anchor="end" fill="#e6e9f2" font-family="monospace" font-size="12">generative</text>
-<rect x="150" y="197" width="84" height="16" rx="4" fill="url(#grad)"/>
-<text x="242" y="209" fill="#8b91a7" font-family="monospace" font-size="11">2</text>
+<rect x="150" y="197" width="64" height="16" rx="4" fill="url(#grad)"/>
+<text x="222" y="209" fill="#8b91a7" font-family="monospace" font-size="11">2</text>
 <text x="140" y="234" text-anchor="end" fill="#e6e9f2" font-family="monospace" font-size="12">retrieval</text>
-<rect x="150" y="223" width="84" height="16" rx="4" fill="url(#grad)"/>
-<text x="242" y="235" fill="#8b91a7" font-family="monospace" font-size="11">2</text>
+<rect x="150" y="223" width="64" height="16" rx="4" fill="url(#grad)"/>
+<text x="222" y="235" fill="#8b91a7" font-family="monospace" font-size="11">2</text>
 <text x="140" y="260" text-anchor="end" fill="#e6e9f2" font-family="monospace" font-size="12">vision</text>
-<rect x="150" y="249" width="42" height="16" rx="4" fill="url(#grad)"/>
-<text x="200" y="261" fill="#8b91a7" font-family="monospace" font-size="11">1</text>
+<rect x="150" y="249" width="32" height="16" rx="4" fill="url(#grad)"/>
+<text x="190" y="261" fill="#8b91a7" font-family="monospace" font-size="11">1</text>
 <text x="140" y="286" text-anchor="end" fill="#e6e9f2" font-family="monospace" font-size="12">lid</text>
-<rect x="150" y="275" width="42" height="16" rx="4" fill="url(#grad)"/>
-<text x="200" y="287" fill="#8b91a7" font-family="monospace" font-size="11">1</text>
+<rect x="150" y="275" width="32" height="16" rx="4" fill="url(#grad)"/>
+<text x="190" y="287" fill="#8b91a7" font-family="monospace" font-size="11">1</text>
 <text x="140" y="312" text-anchor="end" fill="#e6e9f2" font-family="monospace" font-size="12">control</text>
-<rect x="150" y="301" width="42" height="16" rx="4" fill="url(#grad)"/>
-<text x="200" y="313" fill="#8b91a7" font-family="monospace" font-size="11">1</text>
+<rect x="150" y="301" width="32" height="16" rx="4" fill="url(#grad)"/>
+<text x="190" y="313" fill="#8b91a7" font-family="monospace" font-size="11">1</text>
 <text x="140" y="338" text-anchor="end" fill="#e6e9f2" font-family="monospace" font-size="12">finance</text>
-<rect x="150" y="327" width="42" height="16" rx="4" fill="url(#grad)"/>
-<text x="200" y="339" fill="#8b91a7" font-family="monospace" font-size="11">1</text>
-<text x="680" y="155" text-anchor="middle" fill="#e6e9f2" font-size="22" font-weight="700">31</text>
-<path d="M 680 150 L 680.0 80.0 A 70 70 0 1 1 665.9 81.4 Z" fill="#34d399" stroke="#0d0f16" stroke-width="2"/>
+<rect x="150" y="327" width="32" height="16" rx="4" fill="url(#grad)"/>
+<text x="190" y="339" fill="#8b91a7" font-family="monospace" font-size="11">1</text>
+<text x="680" y="155" text-anchor="middle" fill="#e6e9f2" font-size="22" font-weight="700">34</text>
+<path d="M 680 150 L 680.0 80.0 A 70 70 0 1 1 667.1 81.2 Z" fill="#34d399" stroke="#0d0f16" stroke-width="2"/>
 <rect x="770" y="90" width="0" height="0"/>
-<path d="M 680 150 L 665.9 81.4 A 70 70 0 0 1 680.0 80.0 Z" fill="#f87171" stroke="#0d0f16" stroke-width="2"/>
+<path d="M 680 150 L 667.1 81.2 A 70 70 0 0 1 680.0 80.0 Z" fill="#f87171" stroke="#0d0f16" stroke-width="2"/>
 <rect x="770" y="90" width="0" height="0"/>
 <rect x="620" y="250" width="12" height="12" rx="3" fill="#34d399"/>
-<text x="640" y="261" fill="#e6e9f2" font-family="monospace" font-size="12">done · 30</text>
+<text x="640" y="261" fill="#e6e9f2" font-family="monospace" font-size="12">done · 33</text>
 <rect x="620" y="272" width="12" height="12" rx="3" fill="#f87171"/>
 <text x="640" y="283" fill="#e6e9f2" font-family="monospace" font-size="12">blocked · 1</text>
 </svg>

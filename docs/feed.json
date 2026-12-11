@@ -99,6 +99,15 @@
      "report": "J-batch5-dp-kessler.md", "agent": "sentinel", "date": "2026-12-11"},
     {"id": "J-24", "title": "XENO-3BODY-CHAOS (Lyapunov)", "domain": "ml", "status": "done",
      "metric": "energy drift 6e-13, Lyapunov 0.113>0", "detail": "Three-body RK4: energy & momentum conserved to ~1e-13; nearby trajectories diverge exponentially (lambda~0.113) = chaos confirmed.",
-     "report": "J-batch5-dp-kessler.md", "agent": "sentinel", "date": "2026-12-11"}
+     "report": "J-batch5-dp-kessler.md", "agent": "sentinel", "date": "2026-12-11"},
+    {"id": "J-20", "title": "Program-Synth (enumerate & prune)", "domain": "ml", "status": "done",
+     "metric": "54 unique candidates, exact fit", "detail": "Semantic dedup by value-signature: synthesized (b + a*a) from 25 I/O examples in 54 unique candidates, matches all examples.",
+     "report": "J-batch6-fmm-synth.md", "agent": "sentinel", "date": "2026-12-11"},
+    {"id": "J-21", "title": "XENO-CAUSAL-RUNG3 (do & counterfactual)", "domain": "ml", "status": "done",
+     "metric": "Rung-2 err 2e-3; Rung-3 = Rung-2", "detail": "SCM X->Z->Y: Rung-2 do(Z) matches analytic 3z (max err 0.0022); Rung-3 abduction-action-prediction matches the interventional mean (max diff 0.0011).",
+     "report": "J-batch6-fmm-synth.md", "agent": "sentinel", "date": "2026-12-11"},
+    {"id": "J-06", "title": "XENO-FMM-64D (multipole kernel sum)", "domain": "ml", "status": "done",
+     "metric": "5.6x @D=2, 1.0x @D=8/64", "detail": "Multipole speedup collapses with dimension: 5.6x fewer interactions at D=2, none at D=8 or 64 (curse of dimensionality), error ~1e-2 throughout. Honest negative for high D.",
+     "report": "J-batch6-fmm-synth.md", "agent": "sentinel", "date": "2026-12-11"}
   ]
 }
