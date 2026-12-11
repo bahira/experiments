@@ -114,6 +114,9 @@
      "report": "J-batch7-spear-invariants.md", "agent": "sentinel", "date": "2026-12-11"},
     {"id": "J-37", "title": "INVARIANTS-NUMERIQUES-VRAM", "domain": "ml", "status": "done",
      "metric": "L_inf=0 invariants verified on CPU", "detail": "MLA absorption 9e-16, chunked CE exactly equal (4x peak logits), INT4 KV bound S/2 holds (8x bandwidth), Blelloch scan 2e-12, Min-P mask identical, RoPE 4e-16, Amdahl 1.855 = claimed 1.85. GPU speedups NOT verifiable here (no GPU).",
-     "report": "J-batch7-spear-invariants.md", "agent": "sentinel", "date": "2026-12-11"}
+     "report": "J-batch7-spear-invariants.md", "agent": "sentinel", "date": "2026-12-11"},
+    {"id": "J-25", "title": "XENO-HESTON-COV (stochastic-vol pricing)", "domain": "finance", "status": "done",
+     "metric": "closed 8.6378 vs MC 8.6698+-0.018 (1.77 SE)", "detail": "Gil-Pelaez closed form vs full-truncation Euler MC, BS limit matched to 7e-6; discretization audit at 4 step counts shows no bias above MC noise. Stochastic vol moves the price -0.278 vs flat BS.",
+     "report": "J-batch9-xpv4-heston.md", "agent": "sentinel", "date": "2026-12-11"}
   ]
 }

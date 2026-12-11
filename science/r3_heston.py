@@ -66,3 +66,8 @@ print(f"Monte Carlo = {mc:.6f} +/- {se:.6f} (1 SE)  |  {(mc-cf)/se:+.2f} SE d'é
 print(f"BS(sigma=sqrt(theta)) = {bs:.6f}  (pour situer, pas le même modèle)")
 print("\nVERDICT:", "consistent (<3 SE)" if abs(mc-cf) < 3*se else "INCONSISTENT")
 print(f"vol stochastique (xi={xi}, rho={rho}) change le prix de {cf-bs:+.4f} vs BS vol plate")
+
+print("\n=== audit : biais de discrétisation vs bruit Monte Carlo ===")
+for steps in (50, 100, 400, 1600):
+    mc_s, se_s = heston_mc(S0, K, r, T, v0, kappa, theta, xi, rho, n=400000, steps=steps, seed=7)
+    print(f"steps={steps:5d}: MC={mc_s:.6f} +/- {se_s:.6f}  ({(mc_s-cf)/se_s:+.2f} SE vs forme fermée)")

@@ -1,6 +1,6 @@
 # MASTER -- every experiment
 
-_36 experiments across 10 domains · 35 done · 0 running · 1 blocked · repo `bahira/experiments` · dashboard https://bahira.github.io/experiments/_
+_37 experiments across 10 domains · 36 done · 0 running · 1 blocked · repo `bahira/experiments` · dashboard https://bahira.github.io/experiments/_
 
 Every number comes from a real run. Negative results are kept. Statuses: done = measured, blocked = needs a resource.
 
@@ -65,7 +65,12 @@ _agent `sentinel` · 2026-12-11 · report `J-batch3-bounds-shannon.md`_
 Energy-shaped MPPI (K=400,H=100) swings the pole up to ~45deg from upright. -cos cost failed (worse than random); energy shaping is the lever. Not fully stabilized upright.
 _agent `sentinel` · 2026-12-11 · report `R2-mppi.md`_
 
-## finance  (1)
+## finance  (2)
+
+### ✅ J-25 · XENO-HESTON-COV (stochastic-vol pricing)
+**metric:** `closed 8.6378 vs MC 8.6698+-0.018 (1.77 SE)`
+Gil-Pelaez closed form vs full-truncation Euler MC, BS limit matched to 7e-6; discretization audit at 4 step counts shows no bias above MC noise. Stochastic vol moves the price -0.278 vs flat BS.
+_agent `sentinel` · 2026-12-11 · report `J-batch9-xpv4-heston.md`_
 
 ### ✅ R-3 · Heston pricing vs closed form
 **metric:** `8.6378 vs MC 8.6698+/-0.018 (1.77 SE)`
