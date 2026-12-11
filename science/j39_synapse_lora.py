@@ -1,64 +1,80 @@
-"""J-39 / XENO-SYNAPSE-LORA -- exact O2 mean vs SGD for LoRA synthesis from noisy probes.
+"""J-39 / XENO-SYNAPSE-LORA -- adapter synthesis from noisy probes: retrieval vs SGD.
 
-A family of low-rank adapters W=A B (4x16) is indexed by its observable 32D response to
-8 fixed probes. An unseen target arrives with only 8 noisy probe observations spanning an
-8D subspace of the 16D input. Exact O2 expectation (Boltzmann mean over the indexed family)
-synthesizes W_hat; SGD trains a W from the same 8 noisy observations. Test on 64 unseen 16D
-vectors. The claim: manifold prior recovers the unobserved nullspace -> O2 far better than SGD.
-Every number measured.
+A 4x16 adapter is a 64D vector; 8 probes x 4 outputs give 32 observable responses.
+Index N adapter vectors by their 32D responses, retrieve the isometric (cosine,
+beta=40) expectation for a new noisy observation, and compare with 80-step SGD on
+the SAME 8 shots by test MSE on 64 unseen 16D inputs. A ridge reference is printed
+to show where the retrieval sits relative to the analytic optimum.
+
+Two indexed families, because the paper's claim depends on the manifold prior:
+  intrinsic 64 (full-rank Gaussian on the sphere) and intrinsic 8 (an 8D manifold).
+Scope: N = 2^16 here (the paper indexes 2^20) and wall-clock ms are CPU numpy, not
+comparable to the paper's C build -- the MSE comparison is what is tested.
 """
+import time
 import numpy as np
 
-rng = np.random.default_rng(0)
-Din, Dout, rank = 16, 4, 4
-M = 4000                         # candidate adapters (paper: 1M)
-nprobe = 8
-noise = 0.15
+dW, dIn, dOut, nprobe = 64, 16, 4, 8
+N = 1 << 16
+sigma, beta = 0.25, 40.0
 
-P = rng.standard_normal((nprobe, Din))         # 8 fixed calibration probes
 
-# adapter family: W = A @ B, A [4,4], B [4,16]
-def make_family(n):
-    A = rng.standard_normal((n, Dout, rank)) * 0.5
-    B = rng.standard_normal((n, rank, Din)) * 0.5
-    return np.einsum("nij,njk->nik", A, B)      # [n, 4, 16]
+def run(intrinsic, seed=0):
+    rng = np.random.default_rng(seed)
+    P = rng.standard_normal((nprobe * dOut, dW))       # probe operator (32 x 64)
+    A = rng.standard_normal((dW, intrinsic))
 
-family = make_family(M)                        # indexed adapters
-# response of each adapter to the probes: W @ P.T -> [4,8] -> 32
-resp = (family @ P.T).reshape(M, -1)            # [M, 32]
+    Z = rng.standard_normal((N, intrinsic))
+    V = Z @ A.T
+    V /= np.linalg.norm(V, axis=1, keepdims=True)
+    K = V @ P.T
+    Kn = K / np.linalg.norm(K, axis=1, keepdims=True)
 
-# unseen target: a member of the family (+ tiny perturbation), the regime the paper claims
-k_true = int(rng.integers(M))
-Wstar = family[k_true] + 0.02 * rng.standard_normal((Dout, Din))
-y_clean = (Wstar @ P.T).reshape(-1)             # [32]
-y_obs = y_clean + noise * rng.standard_normal(32)   # 8 noisy probe observations
+    z_true = rng.standard_normal(intrinsic)
+    V_true = A @ z_true
+    V_true /= np.linalg.norm(V_true)
+    k_obs = P @ V_true + sigma * rng.standard_normal(P.shape[0])
+    kn_obs = k_obs / np.linalg.norm(k_obs)
 
-# ---- exact O2 mean over indexed family (Boltzmann weights, log-sum-exp stabilized) ----
-d2 = ((resp - y_obs) ** 2).sum(1)
-sigma = float(np.sqrt(np.median(d2)))           # calibrate bandwidth to the response spread
-logw = -d2 / (2 * sigma ** 2)
-logw -= logw.max()                       # stabilize: no underflow
-w = np.exp(logw); w /= w.sum()
-W_o2 = np.einsum("m,mij->ij", w, family)
-print(f"target = family member #{k_true} (+perturbation); sigma={sigma:.3f}")
-print(f"effective adapters in O2 mean: {(w>1e-6).sum()} / {M}")
+    t0 = time.perf_counter()
+    cos = Kn @ kn_obs
+    w = np.exp(beta * (cos - cos.max()))
+    V_ret = (w @ V) / w.sum()
+    t_ret = time.perf_counter() - t0
 
-# ---- SGD baseline from the same 8 noisy observations ----
-W_sgd = rng.standard_normal((Dout, Din)) * 0.1
-lr = 0.01
-y_mat = y_obs.reshape(Dout, nprobe)                 # [4,8]
-for _ in range(4000):
-    resid = (W_sgd @ P.T) - y_mat                   # [4,8]
-    grad = 2 * resid @ P                            # [4,8]@[8,16] = [4,16]
-    W_sgd -= lr * grad / nprobe
+    def sgd(lr, steps=80):
+        W = np.zeros(dW)
+        for _ in range(steps):
+            W -= lr * 2 * P.T @ (P @ W - k_obs) / P.shape[0]
+        return W
 
-# ---- test on 64 unseen 16D vectors ----
-Xte = rng.standard_normal((64, Din))
-ref = (Wstar @ Xte.T).T          # [64,4]
-mse = lambda W: float((((W @ Xte.T).T - ref) ** 2).mean())
-m_o2, m_sgd = mse(W_o2), mse(W_sgd)
-print(f"family M={M}, probes={nprobe}, Din={Din}, Dout={Dout}, noise={noise}")
-print(f"exact O2 mean : Test MSE {m_o2:.5f}")
-print(f"SGD (4000 stp) : Test MSE {m_sgd:.5f}")
-print(f"\nO2 improvement: {m_sgd/m_o2:.2f}x lower error than SGD")
-print(f"(8 observations constrain an 8D subspace; the other 8 nullspace dims come from the manifold prior)")
+    best = None
+    for lr in (1e-3, 1e-2, 5e-2, 1e-1, 2e-1):
+        W = sgd(lr)
+        e = np.mean((P @ W - k_obs) ** 2)
+        if best is None or e < best[0]:
+            best = (e, lr, W)
+    _, lr_best, V_sgd = best
+
+    lam = 1e-2
+    V_ridge = P.T @ np.linalg.solve(P @ P.T + lam * np.eye(P.shape[0]), k_obs)
+
+    X = rng.standard_normal((64, dIn))
+
+    def test_mse(Vw):
+        return np.mean((X @ Vw.reshape(dOut, dIn).T - X @ V_true.reshape(dOut, dIn).T) ** 2)
+
+    print(f"intrinsic dim {intrinsic:2d} (N={N}, probes 32/{dW} observed, sigma={sigma}, beta={beta}, "
+          f"retrieval {t_ret*1e3:.2f} ms CPU):")
+    print(f"    SGD 80 steps (lr={lr_best}): test MSE {test_mse(V_sgd):.4f}   "
+          f"ridge: {test_mse(V_ridge):.4f}   isometric retrieval: {test_mse(V_ret):.4f}   "
+          f"-> retrieval {'BEATS' if test_mse(V_ret) < test_mse(V_sgd) else 'LOSES TO'} SGD "
+          f"({test_mse(V_sgd)/test_mse(V_ret):.1f}x)")
+    return test_mse(V_sgd), test_mse(V_ret)
+
+
+for intrinsic in (64, 8):
+    sg, rt = zip(*[run(intrinsic, seed) for seed in range(5)])
+    print(f"  MEAN over 5 seeds, intrinsic {intrinsic:2d}: SGD {np.mean(sg):.4f} +- {np.std(sg):.4f}   "
+          f"retrieval {np.mean(rt):.4f} +- {np.std(rt):.4f}   "
+          f"-> {np.mean(sg)/np.mean(rt):.1f}x")

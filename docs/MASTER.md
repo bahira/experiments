@@ -163,10 +163,10 @@ _agent `sentinel` · 2026-12-11 · report `J-batch7-spear-invariants.md`_
 sum r r^T = 60 I8 exactly over 240 roots; E8 fast decoder = brute force; Cardano 3x3 vs LAPACK 1.5e-13; Wasserstein-1 closed form = exact coupling. Pendulum: proof law stabilizes, hybrid law parks at hanging (swing-up never engages).
 _agent `sentinel` · 2026-12-11 · report `J-batch7-spear-invariants.md`_
 
-### ✅ J-39 · SYNAPSE-LORA (exact O2 mean vs SGD)
-**metric:** `O2 NOT reproduced (2.97-3.59 vs SGD 1.59-2.19)`
-With a random-Gaussian adapter family, exact O2 mean does NOT beat SGD; the paper's 19.6x advantage needs a family whose response->weight map is informative. Honest negative.
-_agent `sentinel` · 2026-12-11 · report `J-batch2-rff-synapse.md`_
+### ✅ J-39 · SYNAPSE-LORA (isometric retrieval vs SGD)
+**metric:** `9.7x on 8D manifold; 1.2x full-rank`
+Isometric beta=40 expectation over 2^16 adapters (5 seeds): 9.7x lower test MSE than 80-step SGD when the adapter family lies on an 8D manifold, only 1.2x (within noise) for a full-rank family. The paper's 19.6x needs the manifold prior; ridge == SGD.
+_agent `sentinel` · 2026-12-11 · report `J-batch8-synapse-lora.md`_
 
 ## plato  (3)
 
