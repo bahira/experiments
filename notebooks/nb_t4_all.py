@@ -1,13 +1,13 @@
 # %% [markdown]
-# # T4 GPU notebook -- all remaining GPU measurements in one run (v2)
+# # T4 GPU notebook -- all remaining GPU measurements in one run (v3)
 # Two pending measurements of the papersclean corpus, merged:
 #
 # **Part A -- J-37 numerical invariants / GPU latency table**
 # (paper: *Invariants numériques, réduction de VRAM et compilateurs auto-falsifiants*).
 # Each section measures a speedup **and** its numerical invariant (L_inf residual).
-# v2 fixes A1: the v1 parallel-scan formula overflowed (L_inf = nan). It now uses a
-# numerically bounded block scan, and the invariant is measured on a contractive
-# recurrence (a in [0.5, 0.99]) where both sides stay finite.
+# v3 fixes A1 for good: the v1 log-space scan overflowed (L_inf = nan) and the v2
+# block scan still had 1024 scalar Python steps; A1 now uses a vectorized
+# Hillis-Steele scan of the associative (A, U) operator, which is overflow-free.
 #
 # **Part B -- J-19 MPPI CartPole swing-up, multi-seed**
 # (paper: *XENO-MPPI*). Settles the open question: is the steady-state reward really
@@ -46,16 +46,15 @@ def record(name, speedup, linf):
 # Paper: 37.578 ms -> 0.0830 ms (452.61x), L_inf = 2.24e-5.
 #
 # The naive log-space scan `exp(cumsum(log a)) * cumsum(u * exp(-cumsum(log a)))`
-# **overflows**: `cumsum(log a)` grows like -T*0.045, so `exp(-la)` hits inf. v2 uses
-# a block scan (block of 64): inside a block `lc` is bounded by 64*log 2 ~ 44, then a
-# carried state propagates block to block (1024 scalar steps instead of 65536).
-# `a` is drawn in [0.5, 0.99] for the invariant so the recurrence is contractive and
-# both implementations stay finite (with a in [0.5, 1.5) the sequence itself can
-# overflow, so no L_inf would be meaningful).
+# **overflows**: `cumsum(log a)` grows like -T*0.045, so `exp(-la)` hits inf.
+# v3 composes the associative operator (A, U) o (A', U') = (A*A', A*U' + U) with a
+# Hillis-Steele sweep (log2 T = 16 vectorized steps). It cannot overflow: A only
+# accumulates products of the given `a` (underflow to 0 just drops a negligible
+# carry), so the L_inf is measurable for the paper's own range a in [0.5, 1.5).
 
 # %%
 T = 1 << 16
-a = torch.rand(T, device=dev) * 0.49 + 0.5
+a = torch.rand(T, device=dev) + 0.5
 u = torch.randn(T, device=dev)
 
 def seq_scan():
@@ -66,18 +65,17 @@ def seq_scan():
         out[t] = h
     return out
 
-def par_scan(BLK=64):
-    n = T // BLK
-    aa, uu = a.view(n, BLK), u.view(n, BLK)
-    lc = torch.cumsum(torch.log(aa), 1)                  # bounded: |lc| <= BLK * log 2
-    S = torch.exp(lc) * torch.cumsum(uu * torch.exp(-lc), 1)
-    Pend = torch.exp(lc[:, -1])
-    h0 = torch.empty(n, device=dev)
-    carry = torch.zeros((), device=dev)
-    for k in range(n):                                  # 1024 scalar steps
-        h0[k] = carry
-        carry = Pend[k] * carry + S[k, -1]
-    return (S + torch.exp(lc) * h0[:, None]).reshape(T)
+def par_scan():
+    A, U = a.clone(), u.clone()
+    one, zero = torch.ones(1, device=dev), torch.zeros(1, device=dev)
+    d = 1
+    while d < T:
+        An = torch.cat([one.expand(d), A[:-d]])
+        Un = torch.cat([zero.expand(d), U[:-d]])
+        U = U + A * Un
+        A = A * An
+        d *= 2
+    return U
 
 h1, h2 = seq_scan(), par_scan()
 res_scan = ((h1 - h2).abs().max() / h1.abs().max()).item()
