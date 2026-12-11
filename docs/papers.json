@@ -64,6 +64,19 @@
       ],
       "blocked": "choose one option and finalize",
       "artifacts": ["R3-heston.md", "P7-brain-mri.md"]
+    },
+    {
+      "id": "TR", "short": "TECHNICAL REPORT / xeno-bench", "title": "Remaining papers 5,7,8,9,11,14,15,16,20,21,23 (bundled)",
+      "venue": "arXiv Technical Report + xeno-bench repo", "domains": ["mixed", "systems", "theory"],
+      "status": "blocked",
+      "progress": 0.0,
+      "evidence": [
+        "11 remaining numbered papers (roadmap groups them into one Technical Report)",
+        "no clean per-paper titles available locally; corpus analysed ~35 papers total",
+        "not measured this session -- honest placeholder, not fabricated results"
+      ],
+      "blocked": "per-paper specs + the resources each needs (long-context model, GPUs, real datasets)",
+      "artifacts": []
     }
   ]
 }
