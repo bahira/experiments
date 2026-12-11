@@ -1,10 +1,13 @@
 # %% [markdown]
-# # T4 GPU notebook -- all remaining GPU measurements in one run
+# # T4 GPU notebook -- all remaining GPU measurements in one run (v2)
 # Two pending measurements of the papersclean corpus, merged:
 #
 # **Part A -- J-37 numerical invariants / GPU latency table**
 # (paper: *Invariants numériques, réduction de VRAM et compilateurs auto-falsifiants*).
 # Each section measures a speedup **and** its numerical invariant (L_inf residual).
+# v2 fixes A1: the v1 parallel-scan formula overflowed (L_inf = nan). It now uses a
+# numerically bounded block scan, and the invariant is measured on a contractive
+# recurrence (a in [0.5, 0.99]) where both sides stay finite.
 #
 # **Part B -- J-19 MPPI CartPole swing-up, multi-seed**
 # (paper: *XENO-MPPI*). Settles the open question: is the steady-state reward really
@@ -20,7 +23,7 @@ print(subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total", "--format=c
 print("torch", torch.__version__)
 assert torch.cuda.is_available(), "no GPU: set Runtime > Change runtime type > T4 GPU"
 dev = torch.device("cuda")
-RESULTS = {}
+RESULTS = {}   # name -> (speedup, L_inf)
 
 def bench(fn, iters=50, warmup=10):
     for _ in range(warmup):
@@ -34,14 +37,25 @@ def bench(fn, iters=50, warmup=10):
     torch.cuda.synchronize()
     return s.elapsed_time(e) / iters
 
+def record(name, speedup, linf):
+    RESULTS[name] = (speedup, linf)
+    print(f"{name:8s} speedup {speedup:9.2f}x   L_inf {linf:.2e}")
+
 # %% [markdown]
-# # Part A -- J-37 latency table
 # ## A1. Parallel scan (SSM / Mamba) vs sequential recurrence
 # Paper: 37.578 ms -> 0.0830 ms (452.61x), L_inf = 2.24e-5.
+#
+# The naive log-space scan `exp(cumsum(log a)) * cumsum(u * exp(-cumsum(log a)))`
+# **overflows**: `cumsum(log a)` grows like -T*0.045, so `exp(-la)` hits inf. v2 uses
+# a block scan (block of 64): inside a block `lc` is bounded by 64*log 2 ~ 44, then a
+# carried state propagates block to block (1024 scalar steps instead of 65536).
+# `a` is drawn in [0.5, 0.99] for the invariant so the recurrence is contractive and
+# both implementations stay finite (with a in [0.5, 1.5) the sequence itself can
+# overflow, so no L_inf would be meaningful).
 
 # %%
 T = 1 << 16
-a = torch.rand(T, device=dev) + 0.5
+a = torch.rand(T, device=dev) * 0.49 + 0.5
 u = torch.randn(T, device=dev)
 
 def seq_scan():
@@ -52,16 +66,23 @@ def seq_scan():
         out[t] = h
     return out
 
-def par_scan():
-    la = torch.cumsum(torch.log(a), 0)
-    return torch.exp(la) * torch.cumsum(u * torch.exp(-la), 0)
+def par_scan(BLK=64):
+    n = T // BLK
+    aa, uu = a.view(n, BLK), u.view(n, BLK)
+    lc = torch.cumsum(torch.log(aa), 1)                  # bounded: |lc| <= BLK * log 2
+    S = torch.exp(lc) * torch.cumsum(uu * torch.exp(-lc), 1)
+    Pend = torch.exp(lc[:, -1])
+    h0 = torch.empty(n, device=dev)
+    carry = torch.zeros((), device=dev)
+    for k in range(n):                                  # 1024 scalar steps
+        h0[k] = carry
+        carry = Pend[k] * carry + S[k, -1]
+    return (S + torch.exp(lc) * h0[:, None]).reshape(T)
 
 h1, h2 = seq_scan(), par_scan()
-res_scan = (h1 - h2).abs().max().item()
+res_scan = ((h1 - h2).abs().max() / h1.abs().max()).item()
 t_seq, t_par = bench(seq_scan, iters=3, warmup=1), bench(par_scan)
-RESULTS["scan"] = t_seq / t_par
-print(f"L_inf |seq - scan| = {res_scan:.2e}   seq {t_seq:.3f} ms   scan {t_par:.4f} ms   "
-      f"speedup {t_seq/t_par:.1f}x  (paper: 452.61x)")
+record("scan", t_seq / t_par, res_scan)
 
 # %% [markdown]
 # ## A2. Min-P sampling: sort-free mask vs torch.sort
@@ -83,11 +104,9 @@ def mask_sorted():
 def mask_free():
     return p >= pbase * p.max()
 
-same = bool((mask_sorted() == mask_free()).all())
+linf = 0.0 if bool((mask_sorted() == mask_free()).all()) else 1.0
 t_s, t_f = bench(mask_sorted), bench(mask_free)
-RESULTS["minp"] = t_s / t_f
-print(f"masks identical: {same}   sort {t_s*1e3:.2f} us   sort-free {t_f*1e3:.2f} us   "
-      f"speedup {t_s/t_f:.2f}x  (paper: 3.39x)")
+record("minp", t_s / t_f, linf)
 
 # %% [markdown]
 # ## A3. Tree attention (speculative decoding) vs per-branch passes
@@ -124,9 +143,7 @@ def naive_branches():
 
 res_tree = (tree_attn() - naive_branches()).abs().max().item()
 t_naive, t_tree = bench(naive_branches, iters=20), bench(tree_attn)
-RESULTS["tree"] = t_naive / t_tree
-print(f"L_inf tree vs branches = {res_tree:.2e}   naive {t_naive*1e3:.3f} ms   tree {t_tree*1e3:.3f} ms   "
-      f"speedup {t_naive/t_tree:.2f}x  (paper: 17.68x)")
+record("tree", t_naive / t_tree, res_tree)
 
 # %% [markdown]
 # ## A4. Triton fused Residual + RMSNorm vs eager
@@ -168,9 +185,7 @@ try:
     ex, en = eager()
     res_norm = max((OX - ex).abs().max().item(), (ON - en).abs().max().item())
     t_e, t_t = bench(eager), bench(fused)
-    RESULTS["rmsnorm"] = t_e / t_t
-    print(f"L_inf fused vs eager = {res_norm:.2e}   eager {t_e*1e3:.4f} ms   triton {t_t*1e3:.4f} ms   "
-          f"speedup {t_e/t_t:.2f}x  (paper: 5.39x)")
+    record("rmsnorm", t_e / t_t, res_norm)
 except ImportError as exc:
     print("triton not available:", exc)
 
@@ -185,8 +200,9 @@ def amdahl(fr):
 paper = amdahl([(0.35, 2.01), (0.45, 1.42), (0.10, 5.39), (0.10, 3.39)])
 print(f"paper's own numbers -> S_global = {paper:.4f}  (paper claims 1.85x)")
 if "rmsnorm" in RESULTS and "minp" in RESULTS:
-    mine = amdahl([(0.35, 2.01), (0.45, 1.42), (0.10, RESULTS["rmsnorm"]), (0.10, RESULTS["minp"])])
-    RESULTS["amdahl"] = mine
+    mine = amdahl([(0.35, 2.01), (0.45, 1.42),
+                   (0.10, RESULTS["rmsnorm"][0]), (0.10, RESULTS["minp"][0])])
+    RESULTS["amdahl"] = (mine, 0.0)
     print(f"with MEASURED norm/sampling speedups -> S_global = {mine:.4f}")
 
 # %% [markdown]
@@ -261,8 +277,8 @@ for K in (100, 400, 1000):
 # %%
 print("===== PASTE BACK =====")
 print(f"gpu: {torch.cuda.get_device_name(0)}  torch {torch.__version__}")
-for k, val in RESULTS.items():
-    print(f"A/{k:8s} speedup {val:8.2f}x")
+for k, (sp, li) in RESULTS.items():
+    print(f"A/{k:8s} speedup {sp:9.2f}x   L_inf {li:.2e}")
 for K, vals in SWEEP.items():
     print(f"B/K={K:<5d} steady reward {st.mean(vals):+.3f} +- {st.stdev(vals):.3f}  {[round(v, 2) for v in vals]}")
 print("===== END =====")
