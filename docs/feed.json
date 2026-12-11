@@ -66,6 +66,12 @@
      "report": "J-batch-blind-krr-repulsive.md", "agent": "sentinel", "date": "2026-12-11"},
     {"id": "J-18", "title": "Zero-Epoch Local Kernel Ridge Regression", "domain": "ml", "status": "done",
      "metric": "KRR 0.27 vs MLP 0.009 (MLP wins)", "detail": "Local RBF KRR beats Nadaraya-Watson (3.34x) but is ~29x worse than a well-trained MLP on a smooth 4D target -- opposite of the paper's claim. KRR advantage is task-specific.",
-     "report": "J-batch-blind-krr-repulsive.md", "agent": "sentinel", "date": "2026-12-11"}
+     "report": "J-batch-blind-krr-repulsive.md", "agent": "sentinel", "date": "2026-12-11"},
+    {"id": "J-17", "title": "Compact Random-Fourier NN (greedy OMP grafting)", "domain": "ml", "status": "done",
+     "metric": "OMP test MSE 1.206 vs random 3.649 (3.03x)", "detail": "12 neurons selected by OMP from 20000 cosine features + exact ridge, beats 12 random neurons 3x on unseen test. Absolute higher than paper (coreset not tuned).",
+     "report": "J-batch2-rff-synapse.md", "agent": "sentinel", "date": "2026-12-11"},
+    {"id": "J-39", "title": "SYNAPSE-LORA (exact O2 mean vs SGD)", "domain": "ml", "status": "done",
+     "metric": "O2 NOT reproduced (2.97-3.59 vs SGD 1.59-2.19)", "detail": "With a random-Gaussian adapter family, exact O2 mean does NOT beat SGD; the paper's 19.6x advantage needs a family whose response->weight map is informative. Honest negative.",
+     "report": "J-batch2-rff-synapse.md", "agent": "sentinel", "date": "2026-12-11"}
   ]
 }
