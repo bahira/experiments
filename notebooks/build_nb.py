@@ -12,12 +12,13 @@ paths = sys.argv[1:] or glob.glob("nb_*.py")
 for path in paths:
     cells = []
     text = open(path, encoding="utf-8").read()
-    for chunk in re.split(r"^# %%.*$", text, flags=re.M)[1:]:
+    parts = re.split(r"^# %%(.*)$", text, flags=re.M)
+    for marker, chunk in zip(parts[1::2], parts[2::2]):
         chunk = chunk.strip("\n")
         if not chunk.strip():
             continue
-        if chunk.lstrip().startswith("[markdown]"):
-            src = "\n".join(chunk.split("\n")[1:]).strip("\n")
+        if "[markdown]" in marker:
+            src = chunk.strip("\n")
             cells.append({"cell_type": "markdown", "metadata": {}, "source": src})
         else:
             cells.append({"cell_type": "code", "execution_count": None,
