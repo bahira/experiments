@@ -27,14 +27,15 @@ def rollout_cost(state, U, noise):
         u = U[t] + noise[:, t]
         for k in range(K):
             s[k] = step(s[k], u[k])
-        th = s[:, 2]
-        # reward upright, penalise cart offset & control
-        cost += -(np.cos(th)) + 0.05*s[:, 0]**2 + 0.001*u**2
+        th = s[:, 2]; thd = s[:, 3]
+        # energy-shaping for swing-up: drive the pendulum energy Ed to the upright-rest energy (-g/l)
+        Ed = 0.5*thd*thd - (g/l)*np.cos(th)
+        cost += (Ed + g/l)**2 + 0.01*s[:, 0]**2 + 0.001*u**2
     return cost
 
-def run_mppi(episodes=120, H=25, K=200, lam=1.0, sigma=0.6, seed=0):
+def run_mppi(episodes=200, H=100, K=400, lam=0.5, sigma=1.0, seed=0):
     rng = np.random.default_rng(seed)
-    state = np.array([0.0, 0.0, np.pi, 0.0])
+    state = np.array([0.0, 0.0, np.pi + 0.1, 0.0])   # slightly off the hanging equilibrium (else sin(pi)=0, no torque)
     U = np.zeros(H)
     rewards = []
     for ep in range(episodes):
@@ -46,13 +47,13 @@ def run_mppi(episodes=120, H=25, K=200, lam=1.0, sigma=0.6, seed=0):
         state = step(state, u0)
         U = np.append(U[1:], U[-1])                       # shift horizon
         rewards.append(np.cos(state[2]))
-        if abs(state[2]) > 4*np.pi or abs(state[0]) > 3:  # reset if blown up
-            state = np.array([0.0, 0.0, np.pi, 0.0]); U = np.zeros(H)
+        if abs(state[0]) > 3 or abs(state[3]) > 30:       # reset if blown up
+            state = np.array([0.0, 0.0, np.pi + 0.1, 0.0]); U = np.zeros(H)
     return np.array(rewards)
 
-def run_random(steps=120*25, seed=0):
+def run_random(steps=250*80, seed=0):
     rng = np.random.default_rng(seed)
-    state = np.array([0.0, 0.0, np.pi, 0.0]); rewards = []
+    state = np.array([0.0, 0.0, np.pi + 0.1, 0.0]); rewards = []
     for _ in range(steps):
         state = step(state, rng.uniform(-fm, fm))
         rewards.append(np.cos(state[2]))
