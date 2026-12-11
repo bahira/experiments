@@ -1,6 +1,6 @@
 # MASTER -- every experiment
 
-_42 experiments across 10 domains · 41 done · 0 running · 1 blocked · repo `bahira/experiments` · dashboard https://bahira.github.io/experiments/_
+_47 experiments across 10 domains · 46 done · 0 running · 1 blocked · repo `bahira/experiments` · dashboard https://bahira.github.io/experiments/_
 
 Every number comes from a real run. Negative results are kept. Statuses: done = measured, blocked = needs a resource.
 
@@ -111,7 +111,7 @@ _agent `sentinel` · 2026-12-11 · report `J-batch10-partial-completion.md`_
 Levina-Bickel per layer. Median ~1.7-2.3 (low intrinsic dim vs 896). Mean unreliable: repeated text -> near-duplicate points break the MLE.
 _agent `sentinel` · 2026-12-11 · report `R1-lid.md`_
 
-## ml  (16)
+## ml  (19)
 
 ### ✅ J-06 · XENO-FMM-64D (multipole kernel sum)
 **metric:** `5.6x @D=2, 1.0x @D=8/64`
@@ -168,10 +168,25 @@ _agent `sentinel` · 2026-12-11 · report `J-batch5-dp-kessler.md`_
 Three-body RK4: energy & momentum conserved to ~1e-13; nearby trajectories diverge exponentially (lambda~0.113) = chaos confirmed.
 _agent `sentinel` · 2026-12-11 · report `J-batch5-dp-kessler.md`_
 
+### ✅ J-28 · XENO-ACOUSTIC-SURGERY (certified Dinkelbach)
+**metric:** `0/20 oracle mismatch; 3.6 iters; 51.8% chunks/iter`
+N=8192 unit-norm 64-D wavefronts, 512 chunks (paper 1M, 65536), c0=0.01. Argmax matches the exhaustive FP64 oracle on all 20 draws; Dinkelbach iterations 3.6 vs the paper's 3. Organ-intensity suppression is 4.9x median (paper 1e6x) -- with c0 flooring I_B, confirming the paper's 1e6x excludes c0. Target retention 0.647 vs 0.793.
+_agent `sentinel` · 2026-12-11 · report `J-batch12-goal-ideas.md`_
+
+### ✅ J-29 · Sub-Millisecond Bayesian Hypocenter Inversion
+**metric:** `posterior exact 6.4e-14 km; dropout trap 31.36 km vs 0.00`
+32^3 grid, 8 stations, 3 offline (paper 2^20, 16). Posterior mean/std match brute force to 6.4e-14/5.1e-13 km; the naive Q_offline=0 trap is 31.36 km off while the active-mask residual is 0.00. 25.78% blocks opened vs 0.708%. Demix lambda 3.60 vs true 3.5 but the mean stays 12.19 km off (restored is not located).
+_agent `sentinel` · 2026-12-11 · report `J-batch12-goal-ideas.md`_
+
 ### ✅ J-33 · Exact Bounded-Cut Spin-Glass (24 qubits)
 **metric:** `Emin exact, 99.96% pairs pruned`
 24 qubits / D_cut=4 (paper: 40 qubits / D_cut=8): ground state -56.839049 exact with 28/65536 chunk pairs evaluated (99.96% pruned); logZ(beta=4) not pruned with simple bounds (100% opened).
 _agent `sentinel` · 2026-12-11 · report `J-batch11-retrieval-spinglass.md`_
+
+### ✅ J-34 · Spectral Heat-Kernel Forensics (graph anomaly)
+**metric:** `ring-bg dist 22.44 vs 0.27; top-8 prec 0.52; N_eff ratio 98.7`
+M=4000 graphs, 8 injected rings, NetLSD signature (tau range inferred). Rings are far from the background (22.44 vs 0.27) but top-8 precision is 0.52, not the paper's 1.0, and the N_eff ratio peaks at 98.7 vs ~6e4 claimed. The paper's N_eff != e^{lnZ} inconsistency is confirmed.
+_agent `sentinel` · 2026-12-11 · report `J-batch12-goal-ideas.md`_
 
 ### ✅ J-35 · XENO-KNOT-B3 (Fibonacci braiding)
 **metric:** `power-trace invariant 4.6e-16; T-fid 0.997@L16`
@@ -210,7 +225,7 @@ _agent `sentinel` · 2026-12-10 · report `P1-P4-plato-real.md`_
 Transfer is highest in the earliest layers, decays mid-depth.
 _agent `sentinel` · 2026-12-10 · report `P6-perlayer.md`_
 
-## retrieval  (3)
+## retrieval  (4)
 
 ### ✅ J-04 · DUAL_BOUNDS (AABB ∩ ball pruning)
 **metric:** `0 false negatives; ball invariant, AABB not`
@@ -222,12 +237,22 @@ _agent `sentinel` · 2026-12-11 · report `J-batch3-bounds-shannon.md`_
 At N=4M (paper: 100M): exact argmax recovered, 21.7% of blocks opened clustered / 27.6% uniform, Gibbs 32% / 62%, logZ error 0. Sorting into coherent chunks is essential -- unsorted, nothing prunes.
 _agent `sentinel` · 2026-12-11 · report `J-batch11-retrieval-spinglass.md`_
 
+### ✅ J-10 · Sub-11ms Retrieval / Histogram Softmax over RQ vectors
+**metric:** `exact m_best 0, lnZ 3.55e-15; 0.46x brute time; 906k terms`
+N=2^21, 4096 buckets, 256 codes (paper 2^30, 65536), 200 random queries. Stage-1 per-bucket max exact, stage-2 256-bin histogram softmax exact to 3.55e-15 (paper 1.63e-13), top-1 100%. Terms 906k vs N=2.1M (2.3x; it is 256 per surviving bucket = the paper's 64x per bucket, but a random query keeps ~43% of pairs). Faster than brute force (0.46x) yet far from the absolute ms claim.
+_agent `sentinel` · 2026-12-11 · report `J-batch12-goal-ideas.md`_
+
 ### ✅ J-15 · XENO-BLIND-ISOMETRY (isometry-preserving search)
 **metric:** `argmax invariant; R recoverable cos=1.0`
 Secret rotation on real Qwen 64D embeddings: argmax identical, ball bound invariant to 2.9e-8 rel (fp64), AABB NOT invariant (12.32 shift), R recovered by Procrustes (5e-14). Obfuscation, not encryption.
 _agent `sentinel` · 2026-12-11 · report `J-batch-blind-krr-repulsive.md`_
 
-## vision  (1)
+## vision  (2)
+
+### ✅ J-16 · RADIANCE (certified caustic tail pruning)
+**metric:** `RGB err 2.2e-16; certification gap -47 (rule needs -28)`
+N=4096 surfels in 3D (paper 2^20, 32-D keys), 64 Morton blocks. The pruned gather equals exhaustive to machine precision, runs are bit-identical, ring lnZ 2.815 > background 0.000. But 48.4% of blocks open on the ring query vs the paper's 6.3% -- the contraction is not reproduced at this scale.
+_agent `sentinel` · 2026-12-11 · report `J-batch12-goal-ideas.md`_
 
 ### ✅ P7 · Plato's Key on brain MRI images
 **metric:** `cosine -0.01 -> 0.67, top-8 92% (2169 imgs)`
