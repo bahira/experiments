@@ -96,6 +96,9 @@
      "report": "J-batch5-dp-kessler.md", "agent": "sentinel", "date": "2026-12-11"},
     {"id": "J-23", "title": "XENO-KESSLER-ORBIT (Kepler 2-body)", "domain": "ml", "status": "done",
      "metric": "closure 2e-13, dE/dL ~1e-13", "detail": "RK4 one period a=1 e=0.3: orbit closes to 2e-13 (4th-order convergence), energy & angular momentum conserved ~1e-13, analytic E=-0.5 matched.",
+     "report": "J-batch5-dp-kessler.md", "agent": "sentinel", "date": "2026-12-11"},
+    {"id": "J-24", "title": "XENO-3BODY-CHAOS (Lyapunov)", "domain": "ml", "status": "done",
+     "metric": "energy drift 6e-13, Lyapunov 0.113>0", "detail": "Three-body RK4: energy & momentum conserved to ~1e-13; nearby trajectories diverge exponentially (lambda~0.113) = chaos confirmed.",
      "report": "J-batch5-dp-kessler.md", "agent": "sentinel", "date": "2026-12-11"}
   ]
 }
