@@ -1,0 +1,27 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install (stdlib + optional validators)
+        run: pip install jsonschema pytest numpy
+      - name: Validate the experiment feed
+        run: python docs/check_feed.py
+      - name: Feed marginals are consistent
+        run: python docs/marginals.py
+      - name: Generate the dashboard artifacts (must not fail)
+        run: |
+          python docs/gen_chart.py
+          python docs/gen_master.py
+      - name: Test suite
+        run: python -m pytest tests -q

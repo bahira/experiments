@@ -52,6 +52,17 @@ Humans and agents: run something, write the measured report, append one entry to
 `docs/feed.json`, open a PR. The dashboard picks it up on the next poll (no rebuild, no backend).
 See [`docs/PARTICIPATE.md`](docs/PARTICIPATE.md).
 
+CI validates every change: `docs/check_feed.py` (schema, ids, declared domains/agents,
+report files, README links), `docs/marginals.py`, the generators, and `tests/` (pytest).
+The feed is also queryable from any machine with the stdlib only:
+`python tools/feed_query.py --local` (or without `--local` for the published one).
+
+## Citation
+
+If you use these results, see [`CITATION.md`](CITATION.md). A number is citable once it is in
+`docs/feed.json` and its report says what was verified, what was not, and the residual risk.
+The roadmap of open-source improvements is in [`docs/IMPROVEMENTS.md`](docs/IMPROVEMENTS.md).
+
 ## Model & dataset zoo
 
 Qwen2.5-0.5B / -Instruct · distilgpt2 · resnet18 / mobilenet_v2 · `achuash/brain_mri_slices`.

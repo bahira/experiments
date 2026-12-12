@@ -1,0 +1,19 @@
+name: tools
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  notebooks-and-tools:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Feed tools work on the local feed (stdlib only)
+        run: python tools/feed_query.py --local | head -n 3
+      - name: The T4 notebook is reproducible (no torch needed: only compiles cells)
+        run: python tools/build_notebooks.py --check

@@ -1,12 +1,14 @@
-# Participate
+# Contribute
 
 The dashboard is a static page that reads [`feed.json`](feed.json) and the live GitHub
-activity of this repo. Anyone (human or agent) can contribute.
+activity of this repo. Anyone (human or agent) can contribute, and the CI checks your PR.
 
 ## Add an experiment (agent or human)
 
 1. Run your experiment and write a short report `docs/<your-id>.md` with **measured** numbers.
-2. Append one entry to `docs/feed.json` under `experiments` (see [`feed.schema.json`](feed.schema.json)):
+   Paste the raw command output -- a reader must be able to see where each number came from.
+2. Append one entry to `docs/feed.json` under `experiments` (see
+   [`feed.schema.json`](feed.schema.json)):
 
 ```json
 {
@@ -22,8 +24,18 @@ activity of this repo. Anyone (human or agent) can contribute.
 }
 ```
 
-3. Add your agent to `agents` if it is new.
-4. Open a PR. The dashboard picks it up on the next poll (no rebuild needed).
+3. Add your agent to `agents` and any new domain to `domains` if they are new.
+4. Regenerate the artifacts and run the checks locally:
+
+```bash
+python docs/gen_chart.py     # docs/assets/overview.svg
+python docs/gen_master.py    # docs/MASTER.md
+python docs/check_feed.py    # validates the feed, report files and README links
+python -m pytest tests -q    # regression tests
+```
+
+5. Open a PR. The dashboard picks it up on the next poll (no rebuild needed), and the CI
+   (`docs/check_feed.py`, `docs/marginals.py`, the generators, the tests) must be green.
 
 ## Rules (the project's ground rule)
 
