@@ -1,13 +1,19 @@
 {
- "generated_at": "2026-12-22T23:32:43Z",
+ "generated_at": "2026-12-23T03:38:47Z",
  "repo": {
   "stars": 0,
-  "forks": 0,
-  "open_issues": 2,
-  "pushed_at": "2026-12-22T18:30:23Z",
+  "forks": 1,
+  "open_issues": 3,
+  "pushed_at": "2026-12-22T23:32:44Z",
   "url": "https://github.com/bahira/experiments"
  },
  "commits": [
+  {
+   "sha": "a620642",
+   "msg": "activity: snapshot 2026-12-22T23:32:43Z",
+   "date": "2026-12-22T23:32:43Z",
+   "author": "github-actions[bot]"
+  },
   {
    "sha": "d979bc0",
    "msg": "activity: snapshot 2026-12-22T18:30:21Z",
@@ -61,19 +67,9 @@
    "msg": "activity: snapshot 2026-12-20T19:35:18Z",
    "date": "2026-12-20T19:35:18Z",
    "author": "github-actions[bot]"
-  },
-  {
-   "sha": "aa2a273",
-   "msg": "activity: snapshot 2026-12-20T15:40:26Z",
-   "date": "2026-12-20T15:40:26Z",
-   "author": "github-actions[bot]"
   }
  ],
  "commit_days": [
-  {
-   "day": "2026-12-09",
-   "n": 0
-  },
   {
    "day": "2026-12-10",
    "n": 0
@@ -96,7 +92,7 @@
   },
   {
    "day": "2026-12-15",
-   "n": 5
+   "n": 4
   },
   {
    "day": "2026-12-16",
@@ -124,7 +120,11 @@
   },
   {
    "day": "2026-12-22",
-   "n": 3
+   "n": 4
+  },
+  {
+   "day": "2026-12-23",
+   "n": 0
   }
  ],
  "runs": [
@@ -132,65 +132,65 @@
    "workflow": "activity",
    "status": "in_progress",
    "conclusion": null,
-   "started": "2026-12-22T23:32:29Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51198577966",
+   "started": "2026-12-23T03:38:35Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51239533326",
    "seconds": null
   },
   {
+   "workflow": "ci",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-23T03:28:25Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51237910111",
+   "seconds": 35
+  },
+  {
+   "workflow": "tools",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-23T03:28:25Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51237910106",
+   "seconds": 15
+  },
+  {
+   "workflow": "community",
+   "status": "completed",
+   "conclusion": "startup_failure",
+   "started": "2026-12-23T03:27:05Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51237708390",
+   "seconds": 0
+  },
+  {
+   "workflow": "tools",
+   "status": "completed",
+   "conclusion": "failure",
+   "started": "2026-12-23T03:27:05Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51237707895",
+   "seconds": 15
+  },
+  {
+   "workflow": "ci",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-23T03:27:05Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51237707875",
+   "seconds": 40
+  },
+  {
    "workflow": "pages build and deployment",
    "status": "completed",
    "conclusion": "success",
-   "started": "2026-12-22T18:30:25Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51136723175",
-   "seconds": 59
+   "started": "2026-12-22T23:32:46Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51198630129",
+   "seconds": 56
   },
   {
    "workflow": "activity",
    "status": "completed",
    "conclusion": "success",
-   "started": "2026-12-22T18:30:06Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51136652022",
-   "seconds": 21
-  },
-  {
-   "workflow": "pages build and deployment",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-22T11:54:02Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51050785320",
-   "seconds": 58
-  },
-  {
-   "workflow": "activity",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-22T11:53:43Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51050727334",
-   "seconds": 20
-  },
-  {
-   "workflow": "pages build and deployment",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-22T04:17:23Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/50970666144",
-   "seconds": 67
-  },
-  {
-   "workflow": "activity",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-22T04:16:48Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/50970580980",
-   "seconds": 37
-  },
-  {
-   "workflow": "pages build and deployment",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-21T23:43:27Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/50927918555",
-   "seconds": 53
+   "started": "2026-12-22T23:32:29Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51198577966",
+   "seconds": 19
   }
  ],
  "issues": [
@@ -319,15 +319,6 @@
    "updated": "2026-12-14T13:41:44Z",
    "milestone": "TOP 50 - couverture",
    "url": "https://github.com/bahira/experiments/issues/24"
-  },
-  {
-   "number": 23,
-   "title": "M-36 - J-19 MPPI: seeds sur la CI",
-   "state": "closed",
-   "kind": "issue",
-   "updated": "2026-12-14T22:45:11Z",
-   "milestone": "TOP 50 - couverture",
-   "url": "https://github.com/bahira/experiments/issues/23"
   }
  ],
  "milestones": [
