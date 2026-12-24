@@ -1,13 +1,25 @@
 {
- "generated_at": "2026-12-23T22:11:53Z",
+ "generated_at": "2026-12-24T02:35:38Z",
  "repo": {
   "stars": 0,
   "forks": 1,
-  "open_issues": 3,
-  "pushed_at": "2026-12-23T17:40:38Z",
+  "open_issues": 0,
+  "pushed_at": "2026-12-24T00:46:20Z",
   "url": "https://github.com/bahira/experiments"
  },
  "commits": [
+  {
+   "sha": "e47aff6",
+   "msg": "Merge pull request #39 from Yoann-AA/feat/plato-p8-121b-35b-moe",
+   "date": "2026-12-24T00:46:19Z",
+   "author": "Romain Abdel-Aal"
+  },
+  {
+   "sha": "c514234",
+   "msg": "activity: snapshot 2026-12-23T22:11:53Z",
+   "date": "2026-12-23T22:11:53Z",
+   "author": "github-actions[bot]"
+  },
   {
    "sha": "608431c",
    "msg": "activity: snapshot 2026-12-23T17:40:36Z",
@@ -27,6 +39,18 @@
    "author": "github-actions[bot]"
   },
   {
+   "sha": "3f8f902",
+   "msg": "docs: regenerate docs/INDEX.md for P8",
+   "date": "2026-12-23T03:28:18Z",
+   "author": "Yoann A."
+  },
+  {
+   "sha": "c304b67",
+   "msg": "plato(P8): DeepSeek-V4.1 121B <-> Qwen4-35B 40-layer alignment, P3 sidecar audit & 256-byte adjoint memory bridge",
+   "date": "2026-12-23T03:27:00Z",
+   "author": "Yoann A."
+  },
+  {
    "sha": "a620642",
    "msg": "activity: snapshot 2026-12-22T23:32:43Z",
    "date": "2026-12-22T23:32:43Z",
@@ -43,37 +67,9 @@
    "msg": "activity: snapshot 2026-12-22T11:53:58Z",
    "date": "2026-12-22T11:53:58Z",
    "author": "github-actions[bot]"
-  },
-  {
-   "sha": "60e9e91",
-   "msg": "activity: snapshot 2026-12-22T04:17:20Z",
-   "date": "2026-12-22T04:17:20Z",
-   "author": "github-actions[bot]"
-  },
-  {
-   "sha": "79297df",
-   "msg": "activity: snapshot 2026-12-21T23:43:24Z",
-   "date": "2026-12-21T23:43:24Z",
-   "author": "github-actions[bot]"
-  },
-  {
-   "sha": "ba98ed5",
-   "msg": "activity: snapshot 2026-12-21T17:24:06Z",
-   "date": "2026-12-21T17:24:06Z",
-   "author": "github-actions[bot]"
-  },
-  {
-   "sha": "cbe6a29",
-   "msg": "activity: snapshot 2026-12-21T07:55:13Z",
-   "date": "2026-12-21T07:55:13Z",
-   "author": "github-actions[bot]"
   }
  ],
  "commit_days": [
-  {
-   "day": "2026-12-10",
-   "n": 0
-  },
   {
    "day": "2026-12-11",
    "n": 0
@@ -92,11 +88,11 @@
   },
   {
    "day": "2026-12-15",
-   "n": 1
+   "n": 0
   },
   {
    "day": "2026-12-16",
-   "n": 3
+   "n": 0
   },
   {
    "day": "2026-12-17",
@@ -124,7 +120,11 @@
   },
   {
    "day": "2026-12-23",
-   "n": 3
+   "n": 6
+  },
+  {
+   "day": "2026-12-24",
+   "n": 1
   }
  ],
  "runs": [
@@ -132,83 +132,83 @@
    "workflow": "activity",
    "status": "in_progress",
    "conclusion": null,
-   "started": "2026-12-23T22:11:39Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51450299946",
+   "started": "2026-12-24T02:35:26Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51492800686",
    "seconds": null
   },
   {
-   "workflow": "pages build and deployment",
+   "workflow": "community",
    "status": "completed",
    "conclusion": "success",
-   "started": "2026-12-23T17:40:40Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51397126566",
-   "seconds": 52
+   "started": "2026-12-24T01:34:22Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51483588815",
+   "seconds": 11
   },
   {
-   "workflow": "activity",
+   "workflow": "community",
    "status": "completed",
    "conclusion": "success",
-   "started": "2026-12-23T17:40:23Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51397067265",
-   "seconds": 19
-  },
-  {
-   "workflow": "pages build and deployment",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-23T10:53:45Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51314358482",
-   "seconds": 52
-  },
-  {
-   "workflow": "activity",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-23T10:53:29Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51314303326",
-   "seconds": 17
-  },
-  {
-   "workflow": "pages build and deployment",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-23T03:38:51Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51239571570",
-   "seconds": 54
-  },
-  {
-   "workflow": "activity",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-23T03:38:35Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51239533326",
-   "seconds": 19
+   "started": "2026-12-24T01:34:21Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51483585604",
+   "seconds": 13
   },
   {
    "workflow": "ci",
    "status": "completed",
    "conclusion": "success",
-   "started": "2026-12-23T03:28:25Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51237910111",
-   "seconds": 35
+   "started": "2026-12-24T00:46:23Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51476115464",
+   "seconds": 17
+  },
+  {
+   "workflow": "tools",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-24T00:46:23Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51476115392",
+   "seconds": 13
+  },
+  {
+   "workflow": "pages build and deployment",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-24T00:46:22Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51476113802",
+   "seconds": 65
+  },
+  {
+   "workflow": "pages build and deployment",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-23T22:11:56Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51450354447",
+   "seconds": 66
+  },
+  {
+   "workflow": "activity",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-23T22:11:39Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51450299946",
+   "seconds": 20
   }
  ],
  "issues": [
   {
    "number": 38,
    "title": "Paper 1 (XENO) - Top 10 Must-Have Pre-Submission Checklist (TMLR 4 janv. / ICML 14 janv.)",
-   "state": "open",
+   "state": "closed",
    "kind": "issue",
-   "updated": "2026-12-15T11:47:59Z",
+   "updated": "2026-12-24T01:34:20Z",
    "milestone": "Paper 1 - soumission XENO",
    "url": "https://github.com/bahira/experiments/issues/38"
   },
   {
    "number": 37,
    "title": "[CHECKLIST] Paper 1 (XENO) - Pre-Submission Checklist (TMLR / ICML)",
-   "state": "open",
+   "state": "closed",
    "kind": "issue",
-   "updated": "2026-12-15T11:29:09Z",
+   "updated": "2026-12-24T01:34:18Z",
    "milestone": "Paper 1 - soumission XENO",
    "url": "https://github.com/bahira/experiments/issues/37"
   },
@@ -345,8 +345,8 @@
   },
   {
    "title": "Paper 1 - soumission XENO",
-   "open": 2,
-   "closed": 1,
+   "open": 0,
+   "closed": 3,
    "state": "open",
    "url": "https://github.com/bahira/experiments/milestone/4"
   }
