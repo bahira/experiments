@@ -1,13 +1,19 @@
 {
- "generated_at": "2026-12-24T02:35:38Z",
+ "generated_at": "2026-12-24T09:21:22Z",
  "repo": {
   "stars": 0,
   "forks": 1,
   "open_issues": 0,
-  "pushed_at": "2026-12-24T00:46:20Z",
+  "pushed_at": "2026-12-24T02:35:39Z",
   "url": "https://github.com/bahira/experiments"
  },
  "commits": [
+  {
+   "sha": "122b6e5",
+   "msg": "activity: snapshot 2026-12-24T02:35:38Z",
+   "date": "2026-12-24T02:35:38Z",
+   "author": "github-actions[bot]"
+  },
   {
    "sha": "e47aff6",
    "msg": "Merge pull request #39 from Yoann-AA/feat/plato-p8-121b-35b-moe",
@@ -61,12 +67,6 @@
    "msg": "activity: snapshot 2026-12-22T18:30:21Z",
    "date": "2026-12-22T18:30:21Z",
    "author": "github-actions[bot]"
-  },
-  {
-   "sha": "194ba13",
-   "msg": "activity: snapshot 2026-12-22T11:53:58Z",
-   "date": "2026-12-22T11:53:58Z",
-   "author": "github-actions[bot]"
   }
  ],
  "commit_days": [
@@ -96,7 +96,7 @@
   },
   {
    "day": "2026-12-17",
-   "n": 6
+   "n": 5
   },
   {
    "day": "2026-12-18",
@@ -124,7 +124,7 @@
   },
   {
    "day": "2026-12-24",
-   "n": 1
+   "n": 2
   }
  ],
  "runs": [
@@ -132,9 +132,25 @@
    "workflow": "activity",
    "status": "in_progress",
    "conclusion": null,
+   "started": "2026-12-24T09:21:10Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51554457994",
+   "seconds": null
+  },
+  {
+   "workflow": "pages build and deployment",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-24T02:35:41Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51492836981",
+   "seconds": 46
+  },
+  {
+   "workflow": "activity",
+   "status": "completed",
+   "conclusion": "success",
    "started": "2026-12-24T02:35:26Z",
    "url": "https://github.com/bahira/experiments/actions/runs/51492800686",
-   "seconds": null
+   "seconds": 17
   },
   {
    "workflow": "community",
@@ -175,22 +191,6 @@
    "started": "2026-12-24T00:46:22Z",
    "url": "https://github.com/bahira/experiments/actions/runs/51476113802",
    "seconds": 65
-  },
-  {
-   "workflow": "pages build and deployment",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-23T22:11:56Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51450354447",
-   "seconds": 66
-  },
-  {
-   "workflow": "activity",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-23T22:11:39Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51450299946",
-   "seconds": 20
   }
  ],
  "issues": [
