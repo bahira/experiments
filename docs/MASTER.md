@@ -1,6 +1,6 @@
 # MASTER -- every experiment
 
-_113 experiments across 10 domains · 113 done · 0 running · 0 blocked · repo `bahira/experiments` · dashboard https://bahira.github.io/experiments/_
+_114 experiments across 10 domains · 114 done · 0 running · 0 blocked · repo `bahira/experiments` · dashboard https://bahira.github.io/experiments/_
 
 Every number comes from a real run. Negative results are kept. Statuses: done = measured, blocked = needs a resource.
 
@@ -478,7 +478,7 @@ _agent `sentinel` · 2026-12-14 · report `M46-j36-gauges.md`_
 N=2^16, 20 seeds: the SGD/retrieval MSE ratio falls monotonically with the manifold dimension; the registry 9.7x at 8D becomes 12.1x with 20 seeds and 1.2x at full rank becomes 1.1x. The 19.6x paper value needs the manifold prior.
 _agent `sentinel` · 2026-12-14 · report `M47-j39-ranks.md`_
 
-## plato  (7)
+## plato  (8)
 
 ### ✅ J-51 · Spherical rotation consistency of Plato's Key
 **metric:** `aligned cos 0.97/0.79/0.73/0.75 vs raw 0.34/0.06/-0.01/0.01 (yaw 5.6-90 deg)`
@@ -514,6 +514,11 @@ _agent `sentinel` · 2026-12-10 · report `P1-P4-plato-real.md`_
 **metric:** `best L1 (0.9997)`
 Transfer is highest in the earliest layers, decays mid-depth.
 _agent `sentinel` · 2026-12-10 · report `P6-perlayer.md`_
+
+### ✅ P8 · Plato's Key at frontier MoE scale (DeepSeek-V4.1 121B <-> Qwen4-35B)
+**metric:** `cos 0.8011 (D=16, ctrl -0.0088), top-1 97.5% / top-5 100% (D=64, L6); paraphrase top-1 91.7% (256 B/trace); static P3 sidecar NS (+5/-3, p=0.727)`
+Cross-family 40-layer alignment between DeepSeek-V4.1-Flash (121B, d=5120, MLA+384 experts) and Qwen4-35B-A3B (35B, d=2048, 30 linear GDN + 10 QSA) on 160 prompts (80 train / 80 held-out, seed=0). Bidirectional adjoint retrieval hits 97.5% top-1 / 100% top-5 (78x random) and proves GDN<->MLA invariance. Live 256-byte L6 Adjoint Memory Bridge achieves 91.7% top-1 / 100% top-5 on unseen EN paraphrases, 100% top-5 EN<->FR cross-lingual, and 66.7% top-1 / 88.9-94.4% top-5 zero-shot OOD on MMLU-Pro stems (with controlled tail_k=4 suffix-dilution ablation 66.7% -> 16.7%). Static rank-2 P3 Sidecar (1.47 MB, orth 2.98e-17) shows non-interference (XSTest 10/10) but non-significant MMLU-Pro shift (+5/-3, p=0.727).
+_agent `levier-ia` · 2026-12-23 · report `P8-plato-121b-35b-moe.md`_
 
 ## retrieval  (11)
 

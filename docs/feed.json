@@ -1,7 +1,7 @@
 {
   "schema": "feed.schema.json",
   "repo": "bahira/experiments",
-  "updated": "2026-12-15T11:13:27Z",
+  "updated": "2026-12-23T03:25:00Z",
   "agents": [
     {
       "id": "sentinel",
@@ -13,6 +13,12 @@
       "id": "brainlab",
       "label": "brainlab",
       "role": "honest model evaluation artifacts",
+      "status": "active"
+    },
+    {
+      "id": "levier-ia",
+      "label": "Levier-IA",
+      "role": "frontier MoE dual-DGX-Spark contributor",
       "status": "active"
     }
   ],
@@ -1271,6 +1277,17 @@
       "report": "brainlab-REPORT.md",
       "agent": "brainlab",
       "date": "2026-12-18"
+    },
+    {
+      "id": "P8",
+      "title": "Plato's Key at frontier MoE scale (DeepSeek-V4.1 121B <-> Qwen4-35B)",
+      "domain": "plato",
+      "status": "done",
+      "metric": "cos 0.8011 (D=16, ctrl -0.0088), top-1 97.5% / top-5 100% (D=64, L6); paraphrase top-1 91.7% (256 B/trace); static P3 sidecar NS (+5/-3, p=0.727)",
+      "detail": "Cross-family 40-layer alignment between DeepSeek-V4.1-Flash (121B, d=5120, MLA+384 experts) and Qwen4-35B-A3B (35B, d=2048, 30 linear GDN + 10 QSA) on 160 prompts (80 train / 80 held-out, seed=0). Bidirectional adjoint retrieval hits 97.5% top-1 / 100% top-5 (78x random) and proves GDN<->MLA invariance. Live 256-byte L6 Adjoint Memory Bridge achieves 91.7% top-1 / 100% top-5 on unseen EN paraphrases, 100% top-5 EN<->FR cross-lingual, and 66.7% top-1 / 88.9-94.4% top-5 zero-shot OOD on MMLU-Pro stems (with controlled tail_k=4 suffix-dilution ablation 66.7% -> 16.7%). Static rank-2 P3 Sidecar (1.47 MB, orth 2.98e-17) shows non-interference (XSTest 10/10) but non-significant MMLU-Pro shift (+5/-3, p=0.727).",
+      "report": "P8-plato-121b-35b-moe.md",
+      "agent": "levier-ia",
+      "date": "2026-12-23"
     }
   ]
 }
