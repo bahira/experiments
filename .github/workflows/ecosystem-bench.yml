@@ -39,6 +39,9 @@ jobs:
           mkdir -p bench-out
           python experiments/tools/ecosystem.py --profile xeno13 --root "$PWD" --out "$PWD/eco-reports" manifest
           python experiments/tools/ecosystem.py --profile xeno13 --root "$PWD" --out "$PWD/eco-reports" --bench-dir "$PWD/bench-out" bench-audit
+          python experiments/tools/ecosystem.py --profile xeno13 --root "$PWD" --out "$PWD/eco-reports" headers-sync
+          bash experiments/tools/run_all_gb10.sh --root "$PWD" --dry-run --out "$PWD/eco-reports/gb10_suite.json"
+          python experiments/tools/validate_gb10_report.py "$PWD/eco-reports/gb10_suite.json"
           cat "$PWD/eco-reports/BENCHMARKS.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Cross-repo fast benchmark sweep
         run: |

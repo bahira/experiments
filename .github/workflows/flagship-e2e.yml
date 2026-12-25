@@ -1,0 +1,38 @@
+name: flagship-e2e
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/flagship_e2e.py'
+      - '.github/workflows/flagship-e2e.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  flagship-e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: experiments
+      - name: Clone sibling XENO repositories
+        run: |
+          for r in kernel-forge Vaektor omega-inference xeno-db xeno-osfs xeno-lang xpv4-quantum-d128 xeno-kernel xeno-video xeno-jepa; do
+            git clone --depth 1 "https://github.com/bahira/$r.git" "$r"
+          done
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install numpy
+        run: python -m pip install --no-cache-dir numpy
+      - name: Run 6-stage flagship E2E pipeline
+        run: |
+          python3 experiments/tools/flagship_e2e.py --root "$PWD" --out flagship_e2e.json --markdown flagship_e2e.md
+          cat flagship_e2e.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flagship-e2e-receipt
+          path: flagship_e2e.json

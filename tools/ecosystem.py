@@ -284,9 +284,58 @@ def cmd_bench_audit(repos, a):
     return 0
 
 
+def cmd_headers_sync(repos, a):
+    """Verify canonical cross-repo shared header hashes and algebraic constants (NS-03)."""
+    root_dir = a.root
+    checks = []
+    # 1. kernel-forge S1 SHA-256 == Vaektor/release/vaektor_s1_cert.h
+    kf_dir = root_dir / "kernel-forge"
+    vk_hdr = root_dir / "Vaektor" / "release" / "vaektor_s1_cert.h"
+    if kf_dir.is_dir() and vk_hdr.is_file():
+        r = subprocess.run(
+            [sys.executable, "-c",
+             f"import sys; sys.path.insert(0, {str(kf_dir)!r}); "
+             "from kernelforge.c99_se3_export import render_vaektor_s1_header; "
+             "print(render_vaektor_s1_header()[1])"],
+            capture_output=True, text=True,
+        )
+        expected = r.stdout.strip() if r.returncode == 0 else ""
+        m = re.search(r'KF_S1_CERT_SHA256\s+"([0-9a-f]{64})"', read(vk_hdr))
+        actual = m.group(1) if m else ""
+        ok = bool(expected) and expected == actual
+        checks.append({"id": "s1_cert_sha256", "ok": ok, "expected": expected, "actual": actual})
+
+    # 2. Castagnoli CRC32C polynomial 0x82F63B78u consistency across osfs/db/video
+    crc_files = {
+        "xeno-osfs": root_dir / "xeno-osfs" / "core" / "xeno_crc32c_heal.h",
+        "xeno-db": root_dir / "xeno-db" / "suite" / "xenodb_omega.h",
+        "xeno-video": root_dir / "xeno-video" / "video" / "xeno_video_lazarus.h",
+    }
+    crc_found = {}
+    for rn, p in crc_files.items():
+        if p.is_file():
+            crc_found[rn] = "0x82F63B78u" in read(p)
+    if crc_found:
+        checks.append({"id": "crc32c_poly_0x82F63B78u", "ok": all(crc_found.values()), "repos": crc_found})
+
+    # 3. xpv4-quantum-d128 <-> xeno-kernel B11 seed alignment
+    xq = root_dir / "xpv4-quantum-d128" / "experiments" / "ising_zero_mat.c"
+    xk = root_dir / "xeno-kernel" / "bench_bare_brain_host.c"
+    if xq.is_file() and xk.is_file():
+        seed_hex = "243F6A8885A308D3"
+        xq_ok = seed_hex in read(xq).upper()
+        xk_ok = seed_hex in read(xk).upper()
+        checks.append({"id": "b11_ising_seed_parity", "ok": xq_ok and xk_ok, "xpv4_quantum": xq_ok, "xeno_kernel": xk_ok})
+
+    all_ok = all(c["ok"] for c in checks) if checks else True
+    write("headers_sync.json", {"ok": all_ok, "checks": checks})
+    print(f"headers-sync: {sum(c['ok'] for c in checks)}/{len(checks)} checks PASS")
+    return 0 if all_ok or a.no_fail else 1
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["manifest", "links", "claims", "gaps", "drift", "bench-audit", "all"])
+    ap.add_argument("cmd", choices=["manifest", "links", "claims", "gaps", "drift", "bench-audit", "headers-sync", "all"])
     ap.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
     ap.add_argument("--profile", choices=["legacy4", "xeno13"], default="legacy4")
     ap.add_argument("--bench-dir", type=Path, help="Optional directory of per-repo benchmark JSONs")
@@ -309,6 +358,7 @@ def main():
         "gaps": cmd_gaps,
         "drift": cmd_drift,
         "bench-audit": cmd_bench_audit,
+        "headers-sync": cmd_headers_sync,
     }
     todo = list(cmds) if a.cmd == "all" else [a.cmd]
     rc = 0
