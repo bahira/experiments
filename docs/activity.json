@@ -1,13 +1,61 @@
 {
- "generated_at": "2026-12-25T08:20:47Z",
+ "generated_at": "2026-12-25T15:53:09Z",
  "repo": {
   "stars": 0,
   "forks": 1,
   "open_issues": 0,
-  "pushed_at": "2026-12-25T01:48:38Z",
+  "pushed_at": "2026-12-25T14:40:37Z",
   "url": "https://github.com/bahira/experiments"
  },
  "commits": [
+  {
+   "sha": "269a5c3",
+   "msg": "feat(vague2): complete 10/10 TOP10-VAGUE2 sweep (N-03 LES 5-seed, N-06 K-sweep, N-07 J51 D=256, N-08 audit)",
+   "date": "2026-12-25T14:40:35Z",
+   "author": "Romain Abdel-Aal"
+  },
+  {
+   "sha": "3207b91",
+   "msg": "docs(index): refresh INDEX.md for LAUNCH_KIT and VAGUE2-CI-RESULTS",
+   "date": "2026-12-25T14:27:46Z",
+   "author": "Romain Abdel-Aal"
+  },
+  {
+   "sha": "827ad91",
+   "msg": "feat(ecosystem,ci): flagship E2E (#40), headers-sync (#41), GB10 harness (#42), Vague2 CI (#43), launch kit (#44)",
+   "date": "2026-12-25T14:26:06Z",
+   "author": "Romain Abdel-Aal"
+  },
+  {
+   "sha": "dd45bdd",
+   "msg": "feat(synergy,ci): roll out 13/13 Shift-Left gate and xeno13 ecosystem bench CI",
+   "date": "2026-12-25T13:41:20Z",
+   "author": "Romain Abdel-Aal"
+  },
+  {
+   "sha": "62b68c4",
+   "msg": "chore(license): standardize to MIT (zero AGPL)",
+   "date": "2026-12-25T10:30:18Z",
+   "author": "Romain Abdel-Aal"
+  },
+  {
+   "sha": "3a3736d",
+   "msg": "docs: upgrade README to gold-standard XENO format & 20-site Observatory",
+   "date": "2026-12-25T10:19:03Z",
+   "author": "Romain Abdel-Aal"
+  },
+  {
+   "sha": "f15cd35",
+   "msg": "fix(ci,plato): clear Shift-Left errors (zero-CDN, .shift-left.json), add boilerplate-strip pooling & N=80..2000 bench",
+   "date": "2026-12-25T09:35:02Z",
+   "author": "Romain Abdel-Aal"
+  },
+  {
+   "sha": "0f10674",
+   "msg": "activity: snapshot 2026-12-25T08:20:47Z",
+   "date": "2026-12-25T08:20:47Z",
+   "author": "github-actions[bot]"
+  },
   {
    "sha": "f0ec8b0",
    "msg": "activity: snapshot 2026-12-25T01:48:36Z",
@@ -18,54 +66,6 @@
    "sha": "b36fdc8",
    "msg": "activity: snapshot 2026-12-24T21:32:42Z",
    "date": "2026-12-24T21:32:42Z",
-   "author": "github-actions[bot]"
-  },
-  {
-   "sha": "c3c48f2",
-   "msg": "activity: snapshot 2026-12-24T16:41:19Z",
-   "date": "2026-12-24T16:41:19Z",
-   "author": "github-actions[bot]"
-  },
-  {
-   "sha": "8995b7c",
-   "msg": "activity: snapshot 2026-12-24T09:21:22Z",
-   "date": "2026-12-24T09:21:22Z",
-   "author": "github-actions[bot]"
-  },
-  {
-   "sha": "122b6e5",
-   "msg": "activity: snapshot 2026-12-24T02:35:38Z",
-   "date": "2026-12-24T02:35:38Z",
-   "author": "github-actions[bot]"
-  },
-  {
-   "sha": "e47aff6",
-   "msg": "Merge pull request #39 from Yoann-AA/feat/plato-p8-121b-35b-moe",
-   "date": "2026-12-24T00:46:19Z",
-   "author": "Romain Abdel-Aal"
-  },
-  {
-   "sha": "c514234",
-   "msg": "activity: snapshot 2026-12-23T22:11:53Z",
-   "date": "2026-12-23T22:11:53Z",
-   "author": "github-actions[bot]"
-  },
-  {
-   "sha": "608431c",
-   "msg": "activity: snapshot 2026-12-23T17:40:36Z",
-   "date": "2026-12-23T17:40:36Z",
-   "author": "github-actions[bot]"
-  },
-  {
-   "sha": "ab4f0b8",
-   "msg": "activity: snapshot 2026-12-23T10:53:41Z",
-   "date": "2026-12-23T10:53:41Z",
-   "author": "github-actions[bot]"
-  },
-  {
-   "sha": "5c32c72",
-   "msg": "activity: snapshot 2026-12-23T03:38:48Z",
-   "date": "2026-12-23T03:38:48Z",
    "author": "github-actions[bot]"
   }
  ],
@@ -92,11 +92,11 @@
   },
   {
    "day": "2026-12-17",
-   "n": 1
+   "n": 0
   },
   {
    "day": "2026-12-18",
-   "n": 10
+   "n": 3
   },
   {
    "day": "2026-12-19",
@@ -124,7 +124,7 @@
   },
   {
    "day": "2026-12-25",
-   "n": 1
+   "n": 9
   }
  ],
  "runs": [
@@ -132,68 +132,113 @@
    "workflow": "activity",
    "status": "in_progress",
    "conclusion": null,
-   "started": "2026-12-25T08:20:36Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51754329790",
+   "started": "2026-12-25T15:52:56Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51810191118",
    "seconds": null
   },
   {
-   "workflow": "pages build and deployment",
+   "workflow": "Shift-Left Gate",
    "status": "completed",
    "conclusion": "success",
-   "started": "2026-12-25T01:48:39Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51704460350",
-   "seconds": 59
+   "started": "2026-12-25T14:40:39Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51801242936",
+   "seconds": 15
   },
   {
-   "workflow": "activity",
+   "workflow": "tools",
    "status": "completed",
    "conclusion": "success",
-   "started": "2026-12-25T01:48:23Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51704427903",
-   "seconds": 18
+   "started": "2026-12-25T14:40:39Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51801242637",
+   "seconds": 11
   },
   {
-   "workflow": "pages build and deployment",
+   "workflow": "ci",
    "status": "completed",
    "conclusion": "success",
-   "started": "2026-12-24T21:32:44Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51670725979",
-   "seconds": 60
-  },
-  {
-   "workflow": "activity",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-24T21:32:09Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51670643345",
-   "seconds": 38
+   "started": "2026-12-25T14:40:39Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51801242621",
+   "seconds": 20
   },
   {
    "workflow": "pages build and deployment",
    "status": "completed",
    "conclusion": "success",
-   "started": "2026-12-24T16:41:22Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51627012502",
-   "seconds": 51
+   "started": "2026-12-25T14:40:38Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51801240189",
+   "seconds": 49
   },
   {
-   "workflow": "activity",
+   "workflow": "community",
    "status": "completed",
    "conclusion": "success",
-   "started": "2026-12-24T16:41:05Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51626967393",
-   "seconds": 19
+   "started": "2026-12-25T14:29:36Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51799868199",
+   "seconds": 11
   },
   {
-   "workflow": "pages build and deployment",
+   "workflow": "community",
    "status": "completed",
    "conclusion": "success",
-   "started": "2026-12-24T09:21:26Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51554504394",
-   "seconds": 55
+   "started": "2026-12-25T14:29:34Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51799862906",
+   "seconds": 9
+  },
+  {
+   "workflow": "community",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-25T14:29:32Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51799859264",
+   "seconds": 13
   }
  ],
  "issues": [
+  {
+   "number": 44,
+   "title": "[NS-10] Technical launch kit (HN / r/LocalLLaMA / Blog / X thread)",
+   "state": "closed",
+   "kind": "issue",
+   "updated": "2026-12-25T14:29:35Z",
+   "milestone": "v2.0 — Flagship E2E, Governance & Vague 2",
+   "url": "https://github.com/bahira/experiments/issues/44"
+  },
+  {
+   "number": 43,
+   "title": "[NS-08] TOP10-VAGUE2 CPU-measurable verification sweep (N-01/02/04/05/09/10)",
+   "state": "closed",
+   "kind": "issue",
+   "updated": "2026-12-25T14:29:32Z",
+   "milestone": "v2.0 — Flagship E2E, Governance & Vague 2",
+   "url": "https://github.com/bahira/experiments/issues/43"
+  },
+  {
+   "number": 42,
+   "title": "[NS-07] Unified DGX Spark GB10 sm_121 benchmark harness (run_all_gb10.sh)",
+   "state": "closed",
+   "kind": "issue",
+   "updated": "2026-12-25T14:29:30Z",
+   "milestone": "v2.0 — Flagship E2E, Governance & Vague 2",
+   "url": "https://github.com/bahira/experiments/issues/42"
+  },
+  {
+   "number": 41,
+   "title": "[NS-03] Canonical shared header sync & SHA-256 drift guard (headers-sync)",
+   "state": "closed",
+   "kind": "issue",
+   "updated": "2026-12-25T14:29:27Z",
+   "milestone": "v2.0 — Flagship E2E, Governance & Vague 2",
+   "url": "https://github.com/bahira/experiments/issues/41"
+  },
+  {
+   "number": 40,
+   "title": "[NS-01] Flagship 1-command E2E ecosystem pipeline + CI",
+   "state": "closed",
+   "kind": "issue",
+   "updated": "2026-12-25T14:29:24Z",
+   "milestone": "v2.0 — Flagship E2E, Governance & Vague 2",
+   "url": "https://github.com/bahira/experiments/issues/40"
+  },
   {
    "number": 38,
    "title": "Paper 1 (XENO) - Top 10 Must-Have Pre-Submission Checklist (TMLR 4 janv. / ICML 14 janv.)",
@@ -274,51 +319,6 @@
    "updated": "2026-12-14T23:04:44Z",
    "milestone": "TOP 50 - couverture",
    "url": "https://github.com/bahira/experiments/issues/29"
-  },
-  {
-   "number": 28,
-   "title": "M-42 - J-28 acoustique: heterogeneite",
-   "state": "closed",
-   "kind": "issue",
-   "updated": "2026-12-14T18:29:19Z",
-   "milestone": "TOP 50 - couverture",
-   "url": "https://github.com/bahira/experiments/issues/28"
-  },
-  {
-   "number": 27,
-   "title": "M-41 - J-27 CRISPR: guides reels",
-   "state": "closed",
-   "kind": "issue",
-   "updated": "2026-12-14T23:08:02Z",
-   "milestone": "TOP 50 - couverture",
-   "url": "https://github.com/bahira/experiments/issues/27"
-  },
-  {
-   "number": 26,
-   "title": "M-40 - J-23 Kessler: orbites hautes",
-   "state": "closed",
-   "kind": "issue",
-   "updated": "2026-12-14T13:41:35Z",
-   "milestone": "TOP 50 - couverture",
-   "url": "https://github.com/bahira/experiments/issues/26"
-  },
-  {
-   "number": 25,
-   "title": "M-38 - J-21 causal: rung 4",
-   "state": "closed",
-   "kind": "issue",
-   "updated": "2026-12-14T13:41:39Z",
-   "milestone": "TOP 50 - couverture",
-   "url": "https://github.com/bahira/experiments/issues/25"
-  },
-  {
-   "number": 24,
-   "title": "M-37 - J-20 synth: grammaire plus difficile",
-   "state": "closed",
-   "kind": "issue",
-   "updated": "2026-12-14T13:41:44Z",
-   "milestone": "TOP 50 - couverture",
-   "url": "https://github.com/bahira/experiments/issues/24"
   }
  ],
  "milestones": [
@@ -344,10 +344,17 @@
    "url": "https://github.com/bahira/experiments/milestone/3"
   },
   {
+   "title": "v2.0 — Flagship E2E, Governance & Vague 2",
+   "open": 0,
+   "closed": 5,
+   "state": "closed",
+   "url": "https://github.com/bahira/experiments/milestone/5"
+  },
+  {
    "title": "Paper 1 - soumission XENO",
    "open": 0,
    "closed": 3,
-   "state": "open",
+   "state": "closed",
    "url": "https://github.com/bahira/experiments/milestone/4"
   }
  ]
