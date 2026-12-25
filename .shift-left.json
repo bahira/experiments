@@ -1,0 +1,9 @@
+{
+  "allow_binaries": [
+    "xpv4/i08_qkv_L0_H2x128_T4096.npz",
+    "xpv4/i08_qkv_L0_H2x128_T9201.npz"
+  ],
+  "skip_avx512_paths": [
+    ".github/workflows/xpv4.yml"
+  ]
+}

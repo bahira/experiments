@@ -159,6 +159,63 @@ def run_on_captures(npz_path: Path, dims: tuple[int, ...] = (16, 32, 48, 64), se
     return out
 
 
+def strip_boilerplate_and_mean_pool(
+    hidden_seq: np.ndarray,
+    boilerplate_suffix_len: int = 0,
+) -> np.ndarray:
+    """Mean-pool semantic content tokens after excluding a fixed boilerplate suffix.
+
+    Avoids the P8 tail_k=4 ablation failure (66.7% -> 16.7% Top-1) when an
+    identical prompt template suffix (e.g. 'Answer: (X)') dominates the window.
+    """
+    if hidden_seq.ndim != 2 or hidden_seq.shape[0] == 0:
+        raise ValueError(f"Expected non-empty (seq_len, dim) array, got {hidden_seq.shape}")
+    if boilerplate_suffix_len < 0:
+        raise ValueError("boilerplate_suffix_len must be >= 0")
+    end = hidden_seq.shape[0] - boilerplate_suffix_len
+    if end <= 0:
+        raise ValueError("boilerplate_suffix_len removes all tokens")
+    return hidden_seq[:end].mean(axis=0)
+
+
+def run_scale_bench(sizes: tuple[int, ...] = (80, 256, 512, 1000, 2000), d: int = 64, seed: int = 0) -> list[dict]:
+    """Deterministic D=64 Procrustes scaling & CPU query-latency benchmark (256 B/trace)."""
+    import time
+
+    rows: list[dict] = []
+    for n_test in sizes:
+        rng = np.random.default_rng(seed + n_test)
+        n_total = 2 * n_test
+        dom = np.repeat(np.arange(8), (n_total + 7) // 8)[:n_total]
+        Z = rng.normal(size=(n_total, d))
+        Bq, _ = np.linalg.qr(rng.normal(size=(256, d)))
+        Bd, _ = np.linalg.qr(rng.normal(size=(512, d)))
+        Q = Z @ Bq.T + 0.25 * rng.normal(size=(n_total, 256))
+        D = 2.0 * (Z @ Bd.T) + 0.25 * rng.normal(size=(n_total, 512))
+        res = fit_eval_plato(Q[:n_test], D[:n_test], Q[n_test:], D[n_test:], dom[n_test:], d=d, seed=seed)
+
+        # Measure live CPU query latency against a float32 D=64 index (256 B/trace)
+        idx_mat = rng.normal(size=(n_test, d)).astype(np.float32)
+        idx_mat /= np.linalg.norm(idx_mat, axis=1, keepdims=True) + 1e-12
+        q_vecs = rng.normal(size=(128, d)).astype(np.float32)
+        q_vecs /= np.linalg.norm(q_vecs, axis=1, keepdims=True) + 1e-12
+        t0 = time.perf_counter()
+        for q in q_vecs:
+            _ = int(np.argmax(idx_mat @ q))
+        ms_per_q = (time.perf_counter() - t0) * 1000.0 / len(q_vecs)
+
+        rows.append({
+            "n_traces": n_test,
+            "index_kib": round(n_test * d * 4 / 1024.0, 2),
+            "ortho_err": res["ortho_err"],
+            "cos_plato": round(res["cos_plato"], 4),
+            "top1_q2d": round(res["qwen_to_ds"]["top1"] * 100.0, 2),
+            "top5_q2d": round(res["qwen_to_ds"]["top5"] * 100.0, 2),
+            "query_ms": round(ms_per_q, 4),
+        })
+    return rows
+
+
 def self_test() -> None:
     """Fast deterministic unit check verifying Procrustes invariance, adjoint symmetry, and null control."""
     rng = np.random.default_rng(42)
@@ -175,10 +232,21 @@ def self_test() -> None:
     assert res["cos_plato"] > 0.90, f"Expected high aligned cos, got {res['cos_plato']}"
     assert abs(res["cos_ctrl"]) < 0.15, f"Expected near-zero shuffled control, got {res['cos_ctrl']}"
     assert res["qwen_to_ds"]["top1"] > 0.95 and res["ds_to_qwen_adjoint"]["top1"] > 0.95
+
+    # Verify boilerplate suffix stripping recovers semantic mean over fixed template tail.
+    seq_a = np.vstack([rng.normal(1.0, 0.05, (6, 32)), np.full((4, 32), 10.0)])
+    seq_b = np.vstack([rng.normal(-1.0, 0.05, (6, 32)), np.full((4, 32), 10.0)])
+    tail_cos = float(np.dot(seq_a[-4:].mean(0), seq_b[-4:].mean(0)) / (np.linalg.norm(seq_a[-4:].mean(0)) * np.linalg.norm(seq_b[-4:].mean(0))))
+    pa = strip_boilerplate_and_mean_pool(seq_a, boilerplate_suffix_len=4)
+    pb = strip_boilerplate_and_mean_pool(seq_b, boilerplate_suffix_len=4)
+    clean_cos = float(np.dot(pa, pb) / (np.linalg.norm(pa) * np.linalg.norm(pb)))
+    assert tail_cos > 0.99 and clean_cos < -0.90, f"Unexpected pooling check: tail={tail_cos}, clean={clean_cos}"
+
     print(
         f"PASS self-test: cos_raw={res['cos_raw']:+.4f} -> cos_plato={res['cos_plato']:.4f} "
         f"(ctrl={res['cos_ctrl']:+.4f}), ortho_err={res['ortho_err']:.2e}, "
-        f"Q->D top1={res['qwen_to_ds']['top1']*100:.1f}%, D->Q top1={res['ds_to_qwen_adjoint']['top1']*100:.1f}%"
+        f"Q->D top1={res['qwen_to_ds']['top1']*100:.1f}%, D->Q top1={res['ds_to_qwen_adjoint']['top1']*100:.1f}%, "
+        f"boilerplate_trap={tail_cos:+.3f} -> clean_mean={clean_cos:+.3f}"
     )
 
 
@@ -187,16 +255,24 @@ def main() -> None:
     ap.add_argument("--captures", type=Path, default=None, help="Path to captures .npz (H_Q_attn, H_Q_shared, H_D_attn, H_D_moe)")
     ap.add_argument("--out", type=Path, default=None, help="Optional output JSON path")
     ap.add_argument("--self-test", action="store_true", help="Run fast deterministic Procrustes self-test")
+    ap.add_argument("--scale-bench", action="store_true", help="Benchmark D=64 Procrustes scaling at N=80..2000")
     args = ap.parse_args()
 
-    if args.self_test or args.captures is None:
+    if args.self_test or (args.captures is None and not args.scale_bench):
         self_test()
-        return
-
-    res = run_on_captures(args.captures)
-    if args.out is not None:
-        args.out.write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
-        print(f"Wrote {args.out}")
+    if args.scale_bench:
+        rows = run_scale_bench()
+        print("n_traces | index_KiB | ortho_err | cos_plato | top1_% | top5_% | query_ms")
+        for r in rows:
+            print(
+                f"{r['n_traces']:8d} | {r['index_kib']:9.2f} | {r['ortho_err']:.2e} | "
+                f"{r['cos_plato']:9.4f} | {r['top1_q2d']:6.2f} | {r['top5_q2d']:6.2f} | {r['query_ms']:8.4f}"
+            )
+    if args.captures is not None:
+        res = run_on_captures(args.captures)
+        if args.out is not None:
+            args.out.write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+            print(f"Wrote {args.out}")
 
 
 if __name__ == "__main__":
