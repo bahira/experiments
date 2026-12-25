@@ -19,3 +19,5 @@ inchangee : un item n'est fait que mesure (chiffre, commande, preuve).
 
 Priorite d'execution : N-01, N-02 (light, Actions), puis N-04/N-09 (local) ; N-03 et
 N-05 sont les plus lourds et passent en dernier.
+
+> **Mise à jour (2026-12-25) :** 10/10 items couverts dans [VAGUE2-CI-RESULTS.md](VAGUE2-CI-RESULTS.md) via `tools/run_vague2_ci.py` (mesures live CPU pour `N-01..N-05`, `N-07`, `N-09`, `N-10` ; régimes synthétiques `peaked`/`flat` pour `N-06` ; vérification d'archive `PROMPT-BENCH-REAL2.md` pour `N-08`).

@@ -35,15 +35,44 @@ SHIFTS = [1, 4, 8, 16]        # column shifts (1 column = 360/64 = 5.625 degrees
 
 
 def sph_harm(l, m, theta, phi):
-    """Real spherical harmonic Y_lm (normalized) via sciPy's spherical harmonics."""
-    from scipy.special import sph_harm_y
-    if m < 0:
-        y = sph_harm_y(l, -m, theta, phi)
-        return np.sqrt(2.0) * np.imag(y)
-    if m > 0:
-        y = sph_harm_y(l, m, theta, phi)
-        return np.sqrt(2.0) * np.real(y)
-    return np.real(sph_harm_y(l, 0, theta, phi))
+    """Real spherical harmonic Y_lm (normalized) via SciPy or exact NumPy Legendre fallback."""
+    try:
+        from scipy.special import sph_harm_y
+        if m < 0:
+            y = sph_harm_y(l, -m, theta, phi)
+            return np.sqrt(2.0) * np.imag(y)
+        if m > 0:
+            y = sph_harm_y(l, m, theta, phi)
+            return np.sqrt(2.0) * np.real(y)
+        return np.real(sph_harm_y(l, 0, theta, phi))
+    except ImportError:
+        import math
+        k = abs(m)
+        x = np.cos(theta)
+        s = np.sqrt(np.maximum(0.0, 1.0 - x * x))
+        pmm = np.ones_like(x, dtype=np.float64)
+        if k > 0:
+            fact = 1.0
+            for j in range(1, k + 1):
+                pmm = pmm * (-fact) * s
+                fact += 2.0
+        if l == k:
+            p = pmm
+        else:
+            pm1 = x * (2 * k + 1) * pmm
+            if l == k + 1:
+                p = pm1
+            else:
+                p_prev2, p_prev1 = pmm, pm1
+                for n in range(k + 2, l + 1):
+                    p = ((2 * n - 1) * x * p_prev1 - (n + k - 1) * p_prev2) / (n - k)
+                    p_prev2, p_prev1 = p_prev1, p
+        norm = math.sqrt(((2 * l + 1) / (4.0 * math.pi)) * (math.factorial(l - k) / math.factorial(l + k)))
+        if m == 0:
+            return norm * p
+        if m > 0:
+            return math.sqrt(2.0) * norm * p * np.cos(k * phi)
+        return math.sqrt(2.0) * norm * p * np.sin(k * phi)
 
 
 def panorama():
