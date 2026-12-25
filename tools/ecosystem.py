@@ -27,6 +27,13 @@ import sys
 from pathlib import Path
 
 REPOS = ["SpearVM", "brainlab", "experiments", "superspear"]
+XENO13_REPOS = [
+    "Vaektor", "experiments", "kernel-forge", "omega-inference",
+    "xeno-arch", "xeno-db", "xeno-jepa", "xeno-kernel",
+    "xeno-lang", "xeno-llamacpp", "xeno-osfs", "xeno-video",
+    "xpv4-quantum-d128",
+]
+ACTIVE_REPOS = list(REPOS)
 SKIP_DIRS = {".git", "node_modules", "target", "__pycache__", ".venv", "dist", "build", ".next"}
 LANG = {".py": "Python", ".c": "C", ".h": "C", ".ts": "TypeScript", ".tsx": "TypeScript", ".js": "JavaScript",
         ".mjs": "JavaScript", ".rs": "Rust", ".md": "Markdown", ".json": "JSON", ".yml": "YAML", ".yaml": "YAML"}
@@ -219,21 +226,90 @@ def cmd_drift(repos, a):
     return 1 if changed and not a.no_fail else 0
 
 
+BENCH_WORKFLOWS = ("bench.yml", "benchmarks.yml", "ecosystem-synergy-bench.yml", "ecosystem-bench.yml")
+
+
+def cmd_bench_audit(repos, a):
+    audit = {}
+    ok_sl = ok_mit = ok_bench = 0
+    for name, root in sorted(repos.items()):
+        wf_dir = root / ".github" / "workflows"
+        has_sl = (wf_dir / "shift-left.yml").is_file()
+        bench_wfs = sorted(f.name for f in wf_dir.glob("*.yml") if f.name in BENCH_WORKFLOWS) if wf_dir.is_dir() else []
+        lic_text = read(root / "LICENSE")
+        has_mit = "MIT License" in lic_text or "Permission is hereby granted, free of charge" in lic_text
+        ok_sl += int(has_sl)
+        ok_mit += int(has_mit)
+        ok_bench += int(bool(bench_wfs))
+        audit[name] = {
+            "head": git(root, "rev-parse", "--short", "HEAD"),
+            "mit_license": has_mit,
+            "shift_left_gate": has_sl,
+            "bench_workflows": bench_wfs,
+        }
+    merged_benches = {}
+    if getattr(a, "bench_dir", None):
+        bd = Path(a.bench_dir)
+        if bd.is_dir():
+            for jf in sorted(bd.glob("*.json")):
+                try:
+                    merged_benches[jf.stem] = json.loads(jf.read_text(encoding="utf-8"))
+                except Exception:
+                    pass
+    report = {
+        "profile": a.profile,
+        "repo_count": len(repos),
+        "mit_count": ok_mit,
+        "shift_left_count": ok_sl,
+        "bench_workflow_count": ok_bench,
+        "repos": audit,
+        "benchmarks": merged_benches,
+    }
+    write("benchmarks.json", report)
+    md = [
+        f"### XENO Ecosystem Benchmark & Governance Audit (`{a.profile}`: {len(repos)} repos)",
+        "",
+        f"- **MIT License:** `{ok_mit}/{len(repos)}`",
+        f"- **Shift-Left Gate:** `{ok_sl}/{len(repos)}`",
+        f"- **CI Benchmark Workflow:** `{ok_bench}/{len(repos)}`",
+        "",
+        "| Repo | HEAD | MIT | Shift-Left | Bench Workflow(s) |",
+        "| :--- | :--- | :---: | :---: | :--- |",
+    ]
+    for name, info in audit.items():
+        wfs = ", ".join(f"`{w}`" for w in info["bench_workflows"]) or "MISSING"
+        md.append(f"| `{name}` | `{info['head']}` | {'PASS' if info['mit_license'] else 'FAIL'} | {'PASS' if info['shift_left_gate'] else 'FAIL'} | {wfs} |")
+    write("BENCHMARKS.md", "\n".join(md) + "\n")
+    print(f"audit: {ok_mit}/{len(repos)} MIT, {ok_sl}/{len(repos)} Shift-Left, {ok_bench}/{len(repos)} bench CI")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["manifest", "links", "claims", "gaps", "drift", "all"])
+    ap.add_argument("cmd", choices=["manifest", "links", "claims", "gaps", "drift", "bench-audit", "all"])
     ap.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
+    ap.add_argument("--profile", choices=["legacy4", "xeno13"], default="legacy4")
+    ap.add_argument("--bench-dir", type=Path, help="Optional directory of per-repo benchmark JSONs")
     ap.add_argument("--baseline")
     ap.add_argument("--no-fail", action="store_true")
     ap.add_argument("--out", type=Path, help="report directory (default docs/ecosystem)")
     a = ap.parse_args()
-    global OUT
+    global OUT, ACTIVE_REPOS, REPOS
     if a.out:
         OUT = a.out
-    repos = {r: a.root / r for r in REPOS if (a.root / r).is_dir()}
+    target = XENO13_REPOS if a.profile == "xeno13" else list(REPOS)
+    ACTIVE_REPOS = target
+    repos = {r: a.root / r for r in target if (a.root / r).is_dir()}
     if not repos:
         sys.exit(f"no repos found under {a.root}")
-    cmds = {"manifest": cmd_manifest, "links": cmd_links, "claims": cmd_claims, "gaps": cmd_gaps, "drift": cmd_drift}
+    cmds = {
+        "manifest": cmd_manifest,
+        "links": cmd_links,
+        "claims": cmd_claims,
+        "gaps": cmd_gaps,
+        "drift": cmd_drift,
+        "bench-audit": cmd_bench_audit,
+    }
     todo = list(cmds) if a.cmd == "all" else [a.cmd]
     rc = 0
     for c in todo:

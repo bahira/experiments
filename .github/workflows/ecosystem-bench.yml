@@ -1,0 +1,74 @@
+name: ecosystem-bench
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/ecosystem.py'
+      - 'tests/test_ecosystem.py'
+      - 'SYNERGIES.md'
+      - '.github/workflows/ecosystem-bench.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  xeno13-matrix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: experiments
+      - name: Clone sibling 12 XENO repositories
+        run: |
+          for r in Vaektor kernel-forge omega-inference xeno-arch xeno-db xeno-jepa xeno-kernel xeno-lang xeno-llamacpp xeno-osfs xeno-video xpv4-quantum-d128; do
+            git clone --depth 1 "https://github.com/bahira/$r.git" "$r"
+          done
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install numpy & pytest
+        run: python -m pip install --no-cache-dir numpy pytest
+      - name: Run ecosystem self-tests & 13-repo audit
+        run: |
+          python experiments/tests/test_ecosystem.py
+          mkdir -p bench-out
+          python experiments/tools/ecosystem.py --profile xeno13 --root "$PWD" --out "$PWD/eco-reports" manifest
+          python experiments/tools/ecosystem.py --profile xeno13 --root "$PWD" --out "$PWD/eco-reports" --bench-dir "$PWD/bench-out" bench-audit
+          cat "$PWD/eco-reports/BENCHMARKS.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Cross-repo fast benchmark sweep
+        run: |
+          gcc -std=c99 -O3 -Wall -Wextra -Werror xeno-db/suite/bench_ci.c -lm -o /tmp/xenodb_b
+          /tmp/xenodb_b > bench-out/xeno-db.json
+          gcc -std=c99 -O3 -Wall -Wextra -Werror xeno-kernel/bench_bare_brain_host.c -lm -o /tmp/xkernel_b
+          /tmp/xkernel_b > bench-out/xeno-kernel.json
+          gcc -std=c99 -O3 -Wall -Wextra -Werror Vaektor/release/vaektor.c Vaektor/release/test_s1_synergy.c -lm -o /tmp/vaektor_b
+          /tmp/vaektor_b > bench-out/Vaektor.json
+          gcc -std=gnu99 -O3 -mavx2 -mbmi2 -mfma -Wall -Wextra -Werror -Wno-unused-function -Wno-array-bounds -I xeno-video/video xeno-video/video/bench_ci.c -lm -o /tmp/xvideo_b
+          /tmp/xvideo_b > bench-out/xeno-video.json
+          PYTHONPATH=omega-inference/src python omega-inference/benchmarks/synergy_superpage_bench.py --out bench-out/omega-inference.json
+          python xeno-jepa/tools/bench_ci.py --out bench-out/xeno-jepa.json
+          python xeno-lang/tools/bench_ecosystem_synergy.py --out bench-out/xeno-lang.json
+          python xeno-osfs/tests/bench_ci.py --out bench-out/xeno-osfs.json
+          python xpv4-quantum-d128/tools/bench_ci.py --out bench-out/xpv4-quantum-d128.json
+          python experiments/tools/ecosystem.py --profile xeno13 --root "$PWD" --out "$PWD/eco-reports" --bench-dir "$PWD/bench-out" bench-audit
+          {
+            echo ""
+            echo "### Cross-Repo Live Benchmark Outputs"
+            echo '```json'
+            for f in bench-out/*.json; do
+              echo "// $(basename "$f")"
+              cat "$f"
+            done
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ecosystem-13-bench
+          path: |
+            eco-reports/
+            bench-out/

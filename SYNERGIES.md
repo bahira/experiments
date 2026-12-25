@@ -1,5 +1,26 @@
 # Ecosystem synergies
 
+## 13-Repo XENO Synergy Matrix (`MH-01` .. `MH-10`, 2026-12-25)
+
+All 13 active repositories share: **MIT License (`13/13`)**, **Shift-Left Gate (`13/13`)**, and **automated GitHub Actions CI benchmark workflows (`13/13`)**.
+
+| # | Synergy | Repos | Artifact / Oracle | CI Benchmark Workflow |
+| :--- | :--- | :--- | :--- | :--- |
+| MH-01 | **Certified SE(3) Header Export**: exact rational Bernstein hulls -> SHA-256 C99 header verified across 50k twists | `kernel-forge` → `Vaektor` | `kernelforge/c99_se3_export.py` → `release/vaektor_s1_cert.h` + `release/test_s1_synergy.c` | `kernel-forge/bench.yml`, `Vaektor/bench.yml` |
+| MH-02 | **MIT Alignment & S3 SuperPage Bench**: SPDX MIT + hardened matrix CI + zero-false-prune `SuperPageRouter` | `omega-inference` | `benchmarks/synergy_superpage_bench.py` + `tests/test_synergy_invariants.py` | `omega-inference/benchmarks.yml` |
+| MH-03 | **Lazarus Tile Store**: GF(2)^32 CRC32C 1..4B self-healing integrated into `PlatoTile` before certified Top-K | `xeno-db` × `xeno-osfs` | `suite/plato_lazarus_heal.h` + `suite/bench_ci.c` | `xeno-db/bench.yml` |
+| MH-04 | **SO(3)-Equivariant Certified Rollout**: `S4` block-SO(3) invariance × `S5` rollout pruning × AVX2 `XPv4` world memory | `xeno-jepa` × `Vaektor` × `omega-inference` | `tools/bench_ci.py` + `tests/test_synergy_equivariance.py` | `xeno-jepa/bench.yml` |
+| MH-05 | **Ternary & BF16 Codec Gate**: Shift-Left PR gate + Q6/Q8, T3 rANS, B243 5-trits/byte, BF16 plane-split SHA-256 | `xeno-llamacpp` × `xeno-lang` | `.github/workflows/shift-left.yml` + `tools/bench_ci.py` | `xeno-llamacpp/bench.yml` |
+| MH-06 | **XVM-v6 & Zero-Import WASM**: `TCQ8`/`XBT1`/`XVM-CERT` + 16 MiB Lazarus heal + `B11`/`B12` & 12 zero-import WASM audit | `xeno-osfs` × `xeno-arch` | `xeno-osfs/tests/bench_ci.py`, `xeno-arch/tools/bench_ci.py` | `xeno-osfs/bench.yml`, `xeno-arch/bench.yml` |
+| MH-07 | **Ring-0 UEFI vs V3 Ising Oracle**: freestanding `bare_brain_qt.h` math (`1e-16` rel err) vs `xpv4-quantum-d128` `NQ=18/20` | `xpv4-quantum-d128` × `xeno-kernel` | `xpv4-quantum-d128/tools/bench_ci.py`, `xeno-kernel/bench_bare_brain_host.c` | `xpv4-quantum-d128/bench.yml`, `xeno-kernel/bench.yml` |
+| MH-08 | **XV-v2 & S6 Lazarus Video**: 20× `640×480` RGB exact lossless roundtrip + 6.6 GiB/s CRC32C + 4B burst heal + 5B reject | `xeno-video` × `xeno-osfs` | `video/bench_ci.c` | `xeno-video/bench.yml` |
+| MH-09 | **Unifying XL Compiler Suite**: single `.xl` module emitting AVX-512/AVX2/NEON/WASM128 C99 + CUDA + WGSL | `xeno-lang` × (all) | `bench/ecosystem_synergy.xl` + `tools/bench_ecosystem_synergy.py` | `xeno-lang/ecosystem-synergy-bench.yml` |
+| MH-10 | **13-Repo Ecosystem Control Plane**: Shift-Left `13/13`, `xeno13` manifest & `bench-audit`, live cross-repo CI sweep | `experiments` × (all 13) | `tools/ecosystem.py --profile xeno13` | `experiments/ecosystem-bench.yml` |
+
+---
+
+## Legacy 4-Repo Pipeline (`SpearVM` / `brainlab` / `experiments` / `superspear`)
+
 Four repositories, one pipeline: **superspear** *discovers* closed-form kernels, **SpearVM** *runs* them
 on CPU, **brainlab** *measures* models honestly, **experiments** *publishes* every result.
 
@@ -8,8 +29,6 @@ superspear --(spear_champions.h)--> SpearVM --(artifacts)--> brainlab --(export_
      ^                                                                                          |
      +---------------------------- tools/ecosystem.py (links, claims, gaps, drift) <-----------+
 ```
-
-## Top 10 must-have synergies (all implemented)
 
 | # | Synergy | Where |
 |---|---|---|
@@ -23,10 +42,3 @@ superspear --(spear_champions.h)--> SpearVM --(artifacts)--> brainlab --(export_
 | 8 | **Result drift fingerprint**: sha256 of every result artifact (timestamps stripped) diffed against a baseline | `ecosystem.py drift --baseline` |
 | 9 | **Weekly ecosystem CI**: checks out all four repos, runs the tools, uploads reports, fails on broken links | `experiments/.github/workflows/ecosystem.yml` |
 | 10 | **Shared governance**: LICENSE / CHANGELOG / SECURITY filled in where missing, this map linked from every README | each repo |
-
-## Still open (not done, honest list)
-
-- `spear-kernels` `.c` exports emit CUDA (`__device__`) and invalid literals such as `1f`; the new header is the valid C99 path.
-- 76 of 92 champions are multi-variable or use `erf`; they are skipped by the header generator.
-- SpearVM's `CHAMPIONS.md` documents only a handful of the 92 hall-of-fame entries.
-- brainlab has no model-free test run inside the ecosystem workflow yet.

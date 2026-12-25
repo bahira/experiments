@@ -33,5 +33,24 @@ def test_links_claims_drift():
         r = run(d, "drift", "--baseline", str(base)); assert r.returncode == 1 and "CHANGED" in r.stdout
 
 
+def test_xeno13_bench_audit():
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d)
+        rdir = d / "kernel-forge"
+        (rdir / ".github" / "workflows").mkdir(parents=True)
+        (rdir / "LICENSE").write_text("MIT License\nPermission is hereby granted, free of charge")
+        (rdir / ".github" / "workflows" / "shift-left.yml").write_text("name: SL\n")
+        (rdir / ".github" / "workflows" / "bench.yml").write_text("name: bench\n")
+        bdir = d / "benches"
+        bdir.mkdir()
+        (bdir / "kernel-forge.json").write_text(json.dumps({"kilo_pdf_bytes": 1152}))
+        r = run(d, "--profile", "xeno13", "--bench-dir", str(bdir), "bench-audit")
+        assert r.returncode == 0 and "1/1 MIT" in r.stdout and "1/1 Shift-Left" in r.stdout
+        rep = json.loads((d / "_out" / "benchmarks.json").read_text())
+        assert rep["benchmarks"]["kernel-forge"]["kilo_pdf_bytes"] == 1152
+
+
 if __name__ == "__main__":
-    test_links_claims_drift(); print("ok")
+    test_links_claims_drift()
+    test_xeno13_bench_audit()
+    print("ok")
