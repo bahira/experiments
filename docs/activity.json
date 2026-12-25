@@ -1,13 +1,19 @@
 {
- "generated_at": "2026-12-24T21:32:42Z",
+ "generated_at": "2026-12-25T01:48:36Z",
  "repo": {
   "stars": 0,
   "forks": 1,
   "open_issues": 0,
-  "pushed_at": "2026-12-24T16:41:21Z",
+  "pushed_at": "2026-12-24T21:32:43Z",
   "url": "https://github.com/bahira/experiments"
  },
  "commits": [
+  {
+   "sha": "b36fdc8",
+   "msg": "activity: snapshot 2026-12-24T21:32:42Z",
+   "date": "2026-12-24T21:32:42Z",
+   "author": "github-actions[bot]"
+  },
   {
    "sha": "c3c48f2",
    "msg": "activity: snapshot 2026-12-24T16:41:19Z",
@@ -61,19 +67,9 @@
    "msg": "docs: regenerate docs/INDEX.md for P8",
    "date": "2026-12-23T03:28:18Z",
    "author": "Yoann A."
-  },
-  {
-   "sha": "c304b67",
-   "msg": "plato(P8): DeepSeek-V4.1 121B <-> Qwen4-35B 40-layer alignment, P3 sidecar audit & 256-byte adjoint memory bridge",
-   "date": "2026-12-23T03:27:00Z",
-   "author": "Yoann A."
   }
  ],
  "commit_days": [
-  {
-   "day": "2026-12-11",
-   "n": 0
-  },
   {
    "day": "2026-12-12",
    "n": 0
@@ -96,7 +92,7 @@
   },
   {
    "day": "2026-12-17",
-   "n": 3
+   "n": 2
   },
   {
    "day": "2026-12-18",
@@ -124,7 +120,11 @@
   },
   {
    "day": "2026-12-24",
-   "n": 4
+   "n": 5
+  },
+  {
+   "day": "2026-12-25",
+   "n": 0
   }
  ],
  "runs": [
@@ -132,9 +132,25 @@
    "workflow": "activity",
    "status": "in_progress",
    "conclusion": null,
+   "started": "2026-12-25T01:48:23Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51704427903",
+   "seconds": null
+  },
+  {
+   "workflow": "pages build and deployment",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-24T21:32:44Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51670725979",
+   "seconds": 60
+  },
+  {
+   "workflow": "activity",
+   "status": "completed",
+   "conclusion": "success",
    "started": "2026-12-24T21:32:09Z",
    "url": "https://github.com/bahira/experiments/actions/runs/51670643345",
-   "seconds": null
+   "seconds": 38
   },
   {
    "workflow": "pages build and deployment",
@@ -175,22 +191,6 @@
    "started": "2026-12-24T02:35:41Z",
    "url": "https://github.com/bahira/experiments/actions/runs/51492836981",
    "seconds": 46
-  },
-  {
-   "workflow": "activity",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-24T02:35:26Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51492800686",
-   "seconds": 17
-  },
-  {
-   "workflow": "community",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-24T01:34:22Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51483588815",
-   "seconds": 11
   }
  ],
  "issues": [
