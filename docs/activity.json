@@ -1,13 +1,25 @@
 {
- "generated_at": "2026-12-25T15:53:09Z",
+ "generated_at": "2026-12-25T20:59:59Z",
  "repo": {
   "stars": 0,
   "forks": 1,
   "open_issues": 0,
-  "pushed_at": "2026-12-25T14:40:37Z",
+  "pushed_at": "2026-12-25T20:28:24Z",
   "url": "https://github.com/bahira/experiments"
  },
  "commits": [
+  {
+   "sha": "7425482",
+   "msg": "docs(synergies): record 2026-12-25 salvaged primitives across 5 production repos",
+   "date": "2026-12-25T20:28:23Z",
+   "author": "Antigravity"
+  },
+  {
+   "sha": "212ccd5",
+   "msg": "activity: snapshot 2026-12-25T15:53:09Z",
+   "date": "2026-12-25T15:53:09Z",
+   "author": "github-actions[bot]"
+  },
   {
    "sha": "269a5c3",
    "msg": "feat(vague2): complete 10/10 TOP10-VAGUE2 sweep (N-03 LES 5-seed, N-06 K-sweep, N-07 J51 D=256, N-08 audit)",
@@ -55,18 +67,6 @@
    "msg": "activity: snapshot 2026-12-25T08:20:47Z",
    "date": "2026-12-25T08:20:47Z",
    "author": "github-actions[bot]"
-  },
-  {
-   "sha": "f0ec8b0",
-   "msg": "activity: snapshot 2026-12-25T01:48:36Z",
-   "date": "2026-12-25T01:48:36Z",
-   "author": "github-actions[bot]"
-  },
-  {
-   "sha": "b36fdc8",
-   "msg": "activity: snapshot 2026-12-24T21:32:42Z",
-   "date": "2026-12-24T21:32:42Z",
-   "author": "github-actions[bot]"
   }
  ],
  "commit_days": [
@@ -96,7 +96,7 @@
   },
   {
    "day": "2026-12-18",
-   "n": 3
+   "n": 1
   },
   {
    "day": "2026-12-19",
@@ -124,7 +124,7 @@
   },
   {
    "day": "2026-12-25",
-   "n": 9
+   "n": 11
   }
  ],
  "runs": [
@@ -132,65 +132,65 @@
    "workflow": "activity",
    "status": "in_progress",
    "conclusion": null,
-   "started": "2026-12-25T15:52:56Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51810191118",
+   "started": "2026-12-25T20:59:49Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51847211897",
    "seconds": null
   },
   {
    "workflow": "Shift-Left Gate",
    "status": "completed",
    "conclusion": "success",
-   "started": "2026-12-25T14:40:39Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51801242936",
-   "seconds": 15
+   "started": "2026-12-25T20:28:27Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51843582840",
+   "seconds": 37
+  },
+  {
+   "workflow": "ecosystem-bench",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-25T20:28:27Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51843582454",
+   "seconds": 57
   },
   {
    "workflow": "tools",
    "status": "completed",
    "conclusion": "success",
-   "started": "2026-12-25T14:40:39Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51801242637",
-   "seconds": 11
+   "started": "2026-12-25T20:28:27Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51843582446",
+   "seconds": 53
   },
   {
    "workflow": "ci",
    "status": "completed",
    "conclusion": "success",
-   "started": "2026-12-25T14:40:39Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51801242621",
-   "seconds": 20
+   "started": "2026-12-25T20:28:27Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51843582398",
+   "seconds": 54
   },
   {
    "workflow": "pages build and deployment",
    "status": "completed",
    "conclusion": "success",
-   "started": "2026-12-25T14:40:38Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51801240189",
-   "seconds": 49
+   "started": "2026-12-25T20:28:26Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51843580313",
+   "seconds": 79
   },
   {
-   "workflow": "community",
+   "workflow": "pages build and deployment",
    "status": "completed",
    "conclusion": "success",
-   "started": "2026-12-25T14:29:36Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51799868199",
-   "seconds": 11
+   "started": "2026-12-25T15:53:11Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51810222842",
+   "seconds": 48
   },
   {
-   "workflow": "community",
+   "workflow": "activity",
    "status": "completed",
    "conclusion": "success",
-   "started": "2026-12-25T14:29:34Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51799862906",
-   "seconds": 9
-  },
-  {
-   "workflow": "community",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-25T14:29:32Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51799859264",
-   "seconds": 13
+   "started": "2026-12-25T15:52:56Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51810191118",
+   "seconds": 17
   }
  ],
  "issues": [
