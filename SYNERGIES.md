@@ -19,6 +19,18 @@ All 13 active repositories share: **MIT License (`13/13`)**, **Shift-Left Gate (
 
 ---
 
+## Salvaged into Production Repos (`2026-12-25`)
+
+| Source Experiment | Target Repo | Production Artifact | Verification |
+| :--- | :--- | :--- | :--- |
+| `P8` Procrustes fit (Higham polar) + boilerplate strip | `bahira/xeno-db` (`main`) | `suite/plato_db.h` (`plato_procrustes_fit`, `plato_strip_boilerplate_mean_pool`), `suite/test_plato_db.c` | `-O3 -DNDEBUG -Werror` + ASan/UBSan (`s=1.85000`, `orth_err=7.63e-15`, `adj=16/16`, `tail_trap=1.0000 → 0.0003`) |
+| `J-52` `SHARP-P` exact spin-glass DOS | `bahira/xpv4-quantum-d128` (`main`) | `experiments/sharp_p_dos.c`, `Makefile` (`sharp-p`), `tests/test_project.py`, `results/sharp_p_dos.json` | `NHALF=10`, `2^20` states, `z_rel_diff=2.179e-16`, `S_beta0_err=0`, ASan/UBSan PASS |
+| `M-17` AVX-512BW/VNNI `XPv4` + `I-09` election + `N-09` BF16 ratio model | `bahira/xeno` (`main`) | `core/xpv4/xeno_xpv4.{h,c}`, `tests/test_xpv4_simd_parity.c`, `xeno_py/xeno_py/ratio_model.py`, `tests/test_ratio_model.py` | Scalar/AVX2/AVX-512BW 4096/4096 `0` diffs + VNNI compile check; CTest `7/7`; pytest `4/4` (zero PyTorch) |
+| `J-10` histogram softmax, `J-38` closed forms, `N-09` Top7 ratio, `P8` helpers, `I-09`/`N-06` regression | `bahira/SpearVM` (`master`) | `spur_math/histogram_softmax.py`, `spur_math/closed_forms.py`, `spur_math/bf16_codec.py`, `tests/test_experiments_salvage.py` | pytest `23/23` PASS |
+| `M-25` repro-diff + `N-09` analytic BF16 ratio | `bahira/xeno-audit-cli` (`main`) | `xeno_audit.py` (`v0.4.0`: `--repro-diff`, `--rtol`, `--predict-bf16-ratio`), `tests/test_repro_diff.py` | pytest `11/11` PASS + `test_audit_budget.py` PASS |
+
+---
+
 ## Legacy 4-Repo Pipeline (`SpearVM` / `brainlab` / `experiments` / `superspear`)
 
 Four repositories, one pipeline: **superspear** *discovers* closed-form kernels, **SpearVM** *runs* them
