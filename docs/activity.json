@@ -1,13 +1,19 @@
 {
- "generated_at": "2026-12-26T14:00:06Z",
+ "generated_at": "2026-12-26T18:41:17Z",
  "repo": {
   "stars": 0,
   "forks": 1,
   "open_issues": 0,
-  "pushed_at": "2026-12-26T07:00:09Z",
+  "pushed_at": "2026-12-26T14:00:08Z",
   "url": "https://github.com/bahira/experiments"
  },
  "commits": [
+  {
+   "sha": "b8aa724",
+   "msg": "activity: snapshot 2026-12-26T14:00:06Z",
+   "date": "2026-12-26T14:00:06Z",
+   "author": "github-actions[bot]"
+  },
   {
    "sha": "c32f1cd",
    "msg": "activity: snapshot 2026-12-26T07:00:06Z",
@@ -61,12 +67,6 @@
    "msg": "feat(synergy,ci): roll out 13/13 Shift-Left gate and xeno13 ecosystem bench CI",
    "date": "2026-12-25T13:41:20Z",
    "author": "Romain Abdel-Aal"
-  },
-  {
-   "sha": "62b68c4",
-   "msg": "chore(license): standardize to MIT (zero AGPL)",
-   "date": "2026-12-25T10:30:18Z",
-   "author": "Romain Abdel-Aal"
   }
  ],
  "commit_days": [
@@ -96,7 +96,7 @@
   },
   {
    "day": "2026-12-19",
-   "n": 8
+   "n": 7
   },
   {
    "day": "2026-12-20",
@@ -124,7 +124,7 @@
   },
   {
    "day": "2026-12-26",
-   "n": 2
+   "n": 3
   }
  ],
  "runs": [
@@ -132,9 +132,25 @@
    "workflow": "activity",
    "status": "in_progress",
    "conclusion": null,
+   "started": "2026-12-26T18:41:03Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51991443153",
+   "seconds": null
+  },
+  {
+   "workflow": "pages build and deployment",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-26T14:00:09Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51957948125",
+   "seconds": 52
+  },
+  {
+   "workflow": "activity",
+   "status": "completed",
+   "conclusion": "success",
    "started": "2026-12-26T13:59:55Z",
    "url": "https://github.com/bahira/experiments/actions/runs/51957916641",
-   "seconds": null
+   "seconds": 16
   },
   {
    "workflow": "pages build and deployment",
@@ -175,22 +191,6 @@
    "started": "2026-12-25T21:00:02Z",
    "url": "https://github.com/bahira/experiments/actions/runs/51847236471",
    "seconds": 45
-  },
-  {
-   "workflow": "activity",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-25T20:59:49Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51847211897",
-   "seconds": 15
-  },
-  {
-   "workflow": "Shift-Left Gate",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-25T20:28:27Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51843582840",
-   "seconds": 37
   }
  ],
  "issues": [
