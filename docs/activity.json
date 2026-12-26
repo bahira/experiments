@@ -1,13 +1,19 @@
 {
- "generated_at": "2026-12-26T07:00:06Z",
+ "generated_at": "2026-12-26T14:00:06Z",
  "repo": {
   "stars": 0,
   "forks": 1,
   "open_issues": 0,
-  "pushed_at": "2026-12-26T00:58:53Z",
+  "pushed_at": "2026-12-26T07:00:09Z",
   "url": "https://github.com/bahira/experiments"
  },
  "commits": [
+  {
+   "sha": "c32f1cd",
+   "msg": "activity: snapshot 2026-12-26T07:00:06Z",
+   "date": "2026-12-26T07:00:06Z",
+   "author": "github-actions[bot]"
+  },
   {
    "sha": "55aa75c",
    "msg": "activity: snapshot 2026-12-26T00:58:52Z",
@@ -61,12 +67,6 @@
    "msg": "chore(license): standardize to MIT (zero AGPL)",
    "date": "2026-12-25T10:30:18Z",
    "author": "Romain Abdel-Aal"
-  },
-  {
-   "sha": "3a3736d",
-   "msg": "docs: upgrade README to gold-standard XENO format & 20-site Observatory",
-   "date": "2026-12-25T10:19:03Z",
-   "author": "Romain Abdel-Aal"
   }
  ],
  "commit_days": [
@@ -96,7 +96,7 @@
   },
   {
    "day": "2026-12-19",
-   "n": 9
+   "n": 8
   },
   {
    "day": "2026-12-20",
@@ -124,7 +124,7 @@
   },
   {
    "day": "2026-12-26",
-   "n": 1
+   "n": 2
   }
  ],
  "runs": [
@@ -132,9 +132,25 @@
    "workflow": "activity",
    "status": "in_progress",
    "conclusion": null,
+   "started": "2026-12-26T13:59:55Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51957916641",
+   "seconds": null
+  },
+  {
+   "workflow": "pages build and deployment",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-26T07:00:12Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51912559086",
+   "seconds": 57
+  },
+  {
+   "workflow": "activity",
+   "status": "completed",
+   "conclusion": "success",
    "started": "2026-12-26T06:59:55Z",
    "url": "https://github.com/bahira/experiments/actions/runs/51912525860",
-   "seconds": null
+   "seconds": 18
   },
   {
    "workflow": "pages build and deployment",
@@ -175,22 +191,6 @@
    "started": "2026-12-25T20:28:27Z",
    "url": "https://github.com/bahira/experiments/actions/runs/51843582840",
    "seconds": 37
-  },
-  {
-   "workflow": "ecosystem-bench",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-25T20:28:27Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51843582454",
-   "seconds": 57
-  },
-  {
-   "workflow": "tools",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-25T20:28:27Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51843582446",
-   "seconds": 53
   }
  ],
  "issues": [
