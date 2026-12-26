@@ -1,13 +1,19 @@
 {
- "generated_at": "2026-12-26T00:58:52Z",
+ "generated_at": "2026-12-26T07:00:06Z",
  "repo": {
   "stars": 0,
   "forks": 1,
   "open_issues": 0,
-  "pushed_at": "2026-12-25T21:00:01Z",
+  "pushed_at": "2026-12-26T00:58:53Z",
   "url": "https://github.com/bahira/experiments"
  },
  "commits": [
+  {
+   "sha": "55aa75c",
+   "msg": "activity: snapshot 2026-12-26T00:58:52Z",
+   "date": "2026-12-26T00:58:52Z",
+   "author": "github-actions[bot]"
+  },
   {
    "sha": "c85cfa9",
    "msg": "activity: snapshot 2026-12-25T20:59:59Z",
@@ -61,12 +67,6 @@
    "msg": "docs: upgrade README to gold-standard XENO format & 20-site Observatory",
    "date": "2026-12-25T10:19:03Z",
    "author": "Romain Abdel-Aal"
-  },
-  {
-   "sha": "f15cd35",
-   "msg": "fix(ci,plato): clear Shift-Left errors (zero-CDN, .shift-left.json), add boilerplate-strip pooling & N=80..2000 bench",
-   "date": "2026-12-25T09:35:02Z",
-   "author": "Romain Abdel-Aal"
   }
  ],
  "commit_days": [
@@ -96,7 +96,7 @@
   },
   {
    "day": "2026-12-19",
-   "n": 10
+   "n": 9
   },
   {
    "day": "2026-12-20",
@@ -124,7 +124,7 @@
   },
   {
    "day": "2026-12-26",
-   "n": 0
+   "n": 1
   }
  ],
  "runs": [
@@ -132,9 +132,25 @@
    "workflow": "activity",
    "status": "in_progress",
    "conclusion": null,
+   "started": "2026-12-26T06:59:55Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51912525860",
+   "seconds": null
+  },
+  {
+   "workflow": "pages build and deployment",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-26T00:58:55Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/51874290033",
+   "seconds": 47
+  },
+  {
+   "workflow": "activity",
+   "status": "completed",
+   "conclusion": "success",
    "started": "2026-12-26T00:58:41Z",
    "url": "https://github.com/bahira/experiments/actions/runs/51874267442",
-   "seconds": null
+   "seconds": 15
   },
   {
    "workflow": "pages build and deployment",
@@ -175,22 +191,6 @@
    "started": "2026-12-25T20:28:27Z",
    "url": "https://github.com/bahira/experiments/actions/runs/51843582446",
    "seconds": 53
-  },
-  {
-   "workflow": "ci",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-25T20:28:27Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51843582398",
-   "seconds": 54
-  },
-  {
-   "workflow": "pages build and deployment",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-25T20:28:26Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/51843580313",
-   "seconds": 79
   }
  ],
  "issues": [
