@@ -23,6 +23,9 @@ jobs:
   xpv4:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    env:
+      INPUT_TS: ${{ inputs.Ts || '4096 8960' }}
+      INPUT_RERANK: ${{ inputs.rerank || '0' }}
     steps:
       - uses: actions/checkout@v4
       - name: Install gcc
@@ -32,21 +35,36 @@ jobs:
       - name: Compile and run per T
         working-directory: xpv4
         run: |
+          if [[ ! "$INPUT_RERANK" =~ ^[01]$ ]]; then
+            echo "error: invalid rerank='$INPUT_RERANK'" >&2
+            exit 1
+          fi
+          read -r -a ts_arr <<< "$INPUT_TS"
+          if [[ ${#ts_arr[@]} -eq 0 ]]; then
+            echo "error: Ts is empty" >&2
+            exit 1
+          fi
+          for T in "${ts_arr[@]}"; do
+            if [[ ! "$T" =~ ^[1-9][0-9]*$ ]] || (( T > 9201 || T % 256 != 0 )); then
+              echo "error: invalid T='$T' (expected positive multiple of 256, <= 9201)" >&2
+              exit 1
+            fi
+          done
           mkdir -p ../docs/bench/actions
-          for T in ${{ inputs.Ts }}; do
+          python3 -m pip install -q numpy
+          for T in "${ts_arr[@]}"; do
             echo "===== T=$T ====="
-            python3 -m pip install -q numpy
             python3 make_bin.py --T "$T" || { echo "FAILED make_bin T=$T"; continue; }
-            gcc -O3 -mavx2 -mfma -fopenmp -DN_TOK="$T" -c xp_d128_gqa.c -o xp_d128_gqa.o
+            gcc -O3 -mavx2 -mfma -fopenmp "-DN_TOK=$T" -c xp_d128_gqa.c -o xp_d128_gqa.o
             gcc -O3 -mavx512f -mavx512bw -mavx512vnni -c xp512_d128.c -o xp512_d128.o
             gcc -fopenmp xp_d128_gqa.o xp512_d128.o -o xp_d128_gqa -lm
             {
               echo "# xpv4 T=$T on ubuntu-latest, $(date -u +%FT%TZ)"
               XP_BIN="./i08_qkv_D128_T${T}_real.bin" ./xp_d128_gqa || echo "FAILED with exit $?"
-            } > "../docs/bench/actions/xpv4_T$T.txt" 2>&1
-            tail -n 5 "../docs/bench/actions/xpv4_T$T.txt"
+            } > "../docs/bench/actions/xpv4_T${T}.txt" 2>&1
+            tail -n 5 "../docs/bench/actions/xpv4_T${T}.txt"
           done
-          if [ "${{ inputs.rerank }}" = "1" ]; then
+          if [ "$INPUT_RERANK" = "1" ]; then
             gcc -O3 -mavx2 -mfma -fopenmp -DN_TOK=4096 -DXP_FP32_RERANK -c xp_d128_gqa.c -o xp_rr.o
             gcc -fopenmp xp_rr.o xp512_d128.o -o xp_rr -lm
             {
@@ -61,7 +79,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add docs/bench/actions
-          git commit -m "xpv4: Actions results for T=${{ inputs.Ts }}" || { echo "nothing to commit"; exit 0; }
+          git commit -m "xpv4: Actions results for T=${INPUT_TS}" || { echo "nothing to commit"; exit 0; }
           # retry: concurrent runs push to main at the same time
           ok=0
           for i in 1 2 3 4 5; do

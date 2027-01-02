@@ -35,35 +35,100 @@ jobs:
   heavy-scripts:
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    env:
+      SCRIPTS: ${{ inputs.scripts || 'j10_histogram_softmax j24_3body_chaos j26_metabolic_fba j31_les_turbulence j36_hear_the_drum' }}
+      REPEATS: ${{ inputs.repeats || '1' }}
+      REQUIREMENTS: ${{ inputs.requirements || 'numpy scipy' }}
+      RUN_ARGS: ${{ inputs.args || '' }}
+      RUN_CLI: ${{ inputs.cli || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install
-        run: pip install ${{ inputs.requirements }}
+      - name: Validate inputs and install requirements
+        run: |
+          python3 - <<'PY'
+          import os, re, shlex, subprocess, sys
+          from pathlib import Path
+
+          scripts = shlex.split(os.environ["SCRIPTS"])
+          if not scripts:
+              sys.exit("error: SCRIPTS is empty")
+          for s in scripts:
+              if not re.fullmatch(r"[A-Za-z0-9_-]+", s):
+                  sys.exit(f"error: invalid script name: {s!r}")
+              if not Path(f"science/{s}.py").is_file():
+                  sys.exit(f"error: missing script science/{s}.py")
+
+          repeats = os.environ["REPEATS"].strip()
+          if not re.fullmatch(r"[1-9][0-9]*", repeats):
+              sys.exit(f"error: invalid repeats: {repeats!r}")
+
+          raw_reqs = shlex.split(os.environ["REQUIREMENTS"])
+          if not raw_reqs:
+              sys.exit("error: REQUIREMENTS is empty")
+          i = 0
+          while i < len(raw_reqs):
+              tok = raw_reqs[i]
+              if tok in ("--index-url", "--extra-index-url"):
+                  if i + 1 >= len(raw_reqs) or not re.fullmatch(r"https://[A-Za-z0-9._:/-]+", raw_reqs[i + 1]):
+                      sys.exit(f"error: invalid index URL after {tok}")
+                  i += 2
+                  continue
+              if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:=<>+\[\],-]*", tok):
+                  sys.exit(f"error: invalid requirement token: {tok!r}")
+              i += 1
+
+          for tok in shlex.split(os.environ["RUN_ARGS"]):
+              if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*=[A-Za-z0-9._:/+-]*", tok):
+                  sys.exit(f"error: invalid env assignment in args: {tok!r}")
+
+          for tok in shlex.split(os.environ["RUN_CLI"]):
+              if not re.fullmatch(r"[A-Za-z0-9._:=,/-]+", tok):
+                  sys.exit(f"error: invalid CLI argument: {tok!r}")
+
+          subprocess.check_call([sys.executable, "-m", "pip", "install", *raw_reqs])
+          PY
       - name: Run the selected scripts
         run: |
-          mkdir -p docs/bench/actions
-          for s in ${{ inputs.scripts }}; do
-            for r in $(seq 1 ${{ inputs.repeats }}); do
-              out="docs/bench/actions/$s.txt"
-              [ "${{ inputs.repeats }}" = "1" ] || out="docs/bench/actions/$s.run$r.txt"
-              echo "=== $s run $r ==="
-              {
-                echo "# $s on ubuntu-latest, $(date -u +%FT%TZ), run $r"
-                /usr/bin/time -f "wall %e s, max RSS %M KB" env ${{ inputs.args }} python "science/$s.py" ${{ inputs.cli }} || echo "FAILED with exit $?"
-              } > "$out" 2>&1
-              tail -n 3 "$out"
-            done
-          done
+          python3 - <<'PY'
+          import datetime, os, shlex, subprocess, sys
+          from pathlib import Path
+
+          out_dir = Path("docs/bench/actions")
+          out_dir.mkdir(parents=True, exist_ok=True)
+          scripts = shlex.split(os.environ["SCRIPTS"])
+          repeats = int(os.environ["REPEATS"].strip())
+          extra_env = dict(os.environ)
+          for tok in shlex.split(os.environ["RUN_ARGS"]):
+              k, v = tok.split("=", 1)
+              extra_env[k] = v
+          cli = shlex.split(os.environ["RUN_CLI"])
+
+          for s in scripts:
+              for r in range(1, repeats + 1):
+                  out_path = out_dir / (f"{s}.txt" if repeats == 1 else f"{s}.run{r}.txt")
+                  print(f"=== {s} run {r} ===", flush=True)
+                  ts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                  cmd = ["/usr/bin/time", "-f", "wall %e s, max RSS %M KB", sys.executable, f"science/{s}.py", *cli]
+                  with out_path.open("w", encoding="utf-8") as fh:
+                      fh.write(f"# {s} on ubuntu-latest, {ts}, run {r}\n")
+                      fh.flush()
+                      rc = subprocess.call(cmd, env=extra_env, stdout=fh, stderr=subprocess.STDOUT)
+                      if rc != 0:
+                          fh.write(f"FAILED with exit {rc}\n")
+                  lines = out_path.read_text(encoding="utf-8", errors="replace").splitlines()
+                  for ln in lines[-3:]:
+                      print(ln)
+          PY
       - name: Commit the results
         if: always()                                   # a killed run still publishes what it wrote
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add docs/bench/actions
-          git commit -m "bench: Actions results for ${{ inputs.scripts }}" || { echo "nothing to commit"; exit 0; }
+          git commit -m "bench: Actions results for $SCRIPTS" || { echo "nothing to commit"; exit 0; }
           # retry: concurrent runs push to main at the same time
           ok=0
           for i in 1 2 3 4 5; do

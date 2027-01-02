@@ -23,11 +23,11 @@ jobs:
         run: |
           pip install numpy zstandard
           pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-      - name: Clone the XENO codec
-        run: git clone --depth 1 https://github.com/bahira/xenocodec.git
+      - name: Clone XENO
+        run: git clone --depth 1 https://github.com/bahira/xeno.git
       - name: Run
         env:
-          XENO_PATH: ${{ github.workspace }}/xenocodec
+          XENO_PATH: ${{ github.workspace }}/xeno/xeno_py
         run: |
           mkdir -p docs/bench/actions
           {

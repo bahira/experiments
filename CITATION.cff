@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this corpus or its measured results, please cite it as below."
+title: "experiments: a measured corpus of reproducible CPU-scale ML experiments"
+type: software
+license: MIT
+repository-code: "https://github.com/bahira/experiments"
+url: "https://bahira.github.io/experiments/"
+authors:
+  - family-names: "Abdel-Aal"
+    given-names: "Romain"
+    alias: "bahira"
+abstract: >-
+  Reproducible CPU-scale ML and scientific-computing experiments with
+  per-experiment scripts, raw command logs, machine-readable feed entries
+  (docs/feed.json), and explicit TRUE / FALSE / PARTIAL / UNVERIFIABLE verdicts.
+keywords:
+  - machine-learning
+  - reproducibility
+  - benchmarks
+  - lossless-compression
+  - exact-arithmetic

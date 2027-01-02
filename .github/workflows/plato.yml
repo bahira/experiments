@@ -18,18 +18,24 @@ jobs:
   plato:
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    env:
+      INPUT_D: ${{ inputs.D || '128' }}
     steps:
       - uses: actions/checkout@v4
       - name: Install gcc
         run: sudo apt-get update && sudo apt-get install -y gcc
       - name: Build and run
         run: |
+          if [[ ! "$INPUT_D" =~ ^[1-9][0-9]*$ ]]; then
+            echo "error: invalid D='$INPUT_D'" >&2
+            exit 1
+          fi
           mkdir -p docs/bench/actions
-          out="docs/bench/actions/plato_D${{ inputs.D }}.txt"
+          out="docs/bench/actions/plato_D${INPUT_D}.txt"
           fail=0
           {
-            echo "# plato D=${{ inputs.D }} on ubuntu-latest, $(date -u +%FT%TZ)"
-            gcc -O2 -Wall -DD=${{ inputs.D }} -o plato_bin plato/c/xp_plato_d128.c -lm \
+            echo "# plato D=${INPUT_D} on ubuntu-latest, $(date -u +%FT%TZ)"
+            gcc -O2 -Wall "-DD=${INPUT_D}" -o plato_bin plato/c/xp_plato_d128.c -lm \
               && /usr/bin/time -f "wall %e s, max RSS %M KB" ./plato_bin \
               || { echo "FAILED with exit $?"; fail=1; }
           } > "$out" 2>&1
@@ -41,7 +47,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add docs/bench/actions
-          git commit -m "plato: Actions result for D=${{ inputs.D }}" || { echo "nothing to commit"; exit 0; }
+          git commit -m "plato: Actions result for D=${INPUT_D}" || { echo "nothing to commit"; exit 0; }
           # retry: concurrent runs push to main at the same time
           ok=0
           for i in 1 2 3 4 5; do

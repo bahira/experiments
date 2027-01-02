@@ -18,11 +18,16 @@ jobs:
   zipnn:
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    env:
+      MODEL: ${{ inputs.model || 'LiquidAI/LFM3-1.7B' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Validate inputs
+        run: |
+          [[ "$MODEL" =~ ^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$ ]] || { echo "error: invalid model='$MODEL'" >&2; exit 1; }
       - name: Install
         run: |
           pip install numpy safetensors huggingface_hub
@@ -31,28 +36,29 @@ jobs:
       - name: Download the checkpoint
         run: |
           python - <<'EOF'
+          import os
           from huggingface_hub import snapshot_download
-          p = snapshot_download("${{ inputs.model }}", allow_patterns=["*.safetensors", "*.json"])
+          p = snapshot_download(os.environ["MODEL"], allow_patterns=["*.safetensors", "*.json"])
           print(p)
           open("ckpt_dir.txt", "w").write(p)
           EOF
       - name: Compress with ZipNN
         run: |
           mkdir -p docs/bench/actions
-          name=$(echo "${{ inputs.model }}" | tr '/' '_')
-          out="docs/bench/actions/zipnn_$name.txt"
+          name="${MODEL//\//_}"
+          out="docs/bench/actions/zipnn_${name}.txt"
           : > "$out"
-          for f in $(find "$(cat ckpt_dir.txt)" -name '*.safetensors' | sort); do
+          while IFS= read -r f; do
             echo "=== $(basename "$f") ===" | tee -a "$out"
             python bench/i04_zipnn_baseline.py "$f" 2>&1 | tee -a "$out"
-          done
+          done < <(find "$(cat ckpt_dir.txt)" -name '*.safetensors' | sort)
       - name: Commit the results
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add docs/bench/actions
-          git commit -m "zipnn: ${{ inputs.model }}" || { echo "nothing to commit"; exit 0; }
+          git commit -m "zipnn: ${MODEL}" || { echo "nothing to commit"; exit 0; }
           # retry: concurrent runs push to main at the same time
           ok=0
           for i in 1 2 3 4 5; do

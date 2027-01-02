@@ -1,0 +1,26 @@
+{
+  "title": "experiments: a measured corpus of reproducible CPU-scale ML experiments",
+  "upload_type": "software",
+  "description": "Reproducible CPU-scale ML and scientific-computing experiments with scripts, raw command logs, machine-readable feed entries (docs/feed.json), and explicit TRUE / FALSE / PARTIAL / UNVERIFIABLE verdicts.",
+  "creators": [
+    {
+      "name": "Abdel-Aal, Romain"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "machine-learning",
+    "reproducibility",
+    "benchmarks",
+    "lossless-compression",
+    "exact-arithmetic"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://bahira.github.io/experiments/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}
