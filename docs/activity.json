@@ -1,13 +1,19 @@
 {
- "generated_at": "2027-01-02T13:05:22Z",
+ "generated_at": "2027-01-02T18:55:45Z",
  "repo": {
   "stars": 0,
   "forks": 1,
   "open_issues": 0,
-  "pushed_at": "2027-01-02T11:46:00Z",
+  "pushed_at": "2027-01-02T13:05:23Z",
   "url": "https://github.com/bahira/experiments"
  },
  "commits": [
+  {
+   "sha": "8c51585",
+   "msg": "activity: snapshot 2027-01-02T13:05:22Z",
+   "date": "2027-01-02T13:05:22Z",
+   "author": "github-actions[bot]"
+  },
   {
    "sha": "464b29c",
    "msg": "fix(ci,docs): harden 5 workflows, fix bench schedule defaults, migrate to bahira/xeno, add CITATION.cff/.zenodo.json (M025, M097)",
@@ -61,12 +67,6 @@
    "msg": "activity: snapshot 2026-12-31T16:54:07Z",
    "date": "2026-12-31T16:54:07Z",
    "author": "github-actions[bot]"
-  },
-  {
-   "sha": "f179b5b",
-   "msg": "activity: snapshot 2026-12-31T08:50:40Z",
-   "date": "2026-12-31T08:50:40Z",
-   "author": "github-actions[bot]"
   }
  ],
  "commit_days": [
@@ -84,7 +84,7 @@
   },
   {
    "day": "2026-12-23",
-   "n": 2
+   "n": 1
   },
   {
    "day": "2026-12-24",
@@ -124,7 +124,7 @@
   },
   {
    "day": "2027-01-02",
-   "n": 3
+   "n": 4
   }
  ],
  "runs": [
@@ -132,9 +132,25 @@
    "workflow": "activity",
    "status": "in_progress",
    "conclusion": null,
+   "started": "2027-01-02T18:55:39Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/53342603185",
+   "seconds": null
+  },
+  {
+   "workflow": "pages build and deployment",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2027-01-02T13:05:24Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/53301384417",
+   "seconds": 44
+  },
+  {
+   "workflow": "activity",
+   "status": "completed",
+   "conclusion": "success",
    "started": "2027-01-02T13:05:11Z",
    "url": "https://github.com/bahira/experiments/actions/runs/53301358868",
-   "seconds": null
+   "seconds": 15
   },
   {
    "workflow": "Shift-Left Gate",
@@ -175,22 +191,6 @@
    "started": "2027-01-02T05:58:31Z",
    "url": "https://github.com/bahira/experiments/actions/runs/53257166968",
    "seconds": 43
-  },
-  {
-   "workflow": "activity",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2027-01-02T05:58:20Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/53257151520",
-   "seconds": 13
-  },
-  {
-   "workflow": "pages build and deployment",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2027-01-02T00:10:14Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/53220990327",
-   "seconds": 35
   }
  ],
  "issues": [
